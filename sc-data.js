@@ -8,6 +8,7 @@ firebase.initializeApp({
 });
 
 const db = firebase.firestore();
+db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
 const auth = firebase.auth();
 const news = db.collection("news");
 
@@ -24,3 +25,4 @@ function waktu(ts) {
 }
 
 const pengaturan = db.collection("settings").doc("live");
+const statusLive = db.collection("settings").doc("status");

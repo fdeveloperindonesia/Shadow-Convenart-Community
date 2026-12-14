@@ -9,21 +9,35 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#000;color:#ddd6ea;font:16px Barlow,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+[hidden]{display:none!important}
 .b{display:flex;gap:18px;align-items:center;padding:10px 18px;border-bottom:1px solid #2b1b4a;font-size:15px}
 .b img{height:28px}
 .b a,.b button{color:#8f85a6;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
 .b a:hover,.b button:hover{color:#cdb4ff}
 .b .sp{flex:1}
 #w{display:grid;place-items:center;background:#000;padding:14px}
-#s{width:min(100%,calc((100vh - 90px)*16/9))}
+.st{position:relative;width:min(100%,calc((100vh - 90px)*16/9))}
 #w:fullscreen{padding:0}
-#w:fullscreen #s{width:min(100vw,calc(100vh*16/9))}
+#w:fullscreen .st{width:min(100vw,calc(100vh*16/9))}
+#snd{position:absolute;top:10px;right:10px;z-index:10;background:#8a4dff;color:#fff;border:0;padding:9px 16px;font:600 15px Barlow,sans-serif;cursor:pointer}
+#snd:hover{background:#a070ff}
+#off{container-type:inline-size;width:min(100%,calc((100vh - 90px)*16/9));aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:1.4cqw;text-align:center;padding:0 6cqw;background:radial-gradient(50cqw 40cqw at 50% 40%,#2a0f5e 0,transparent 70%),#07050b;border:1px solid #2b1b4a}
+#off img{width:12cqw;opacity:.85}
+#off h2{font:800 4cqw Cinzel,serif;letter-spacing:.05em;color:#fff}
+#off p{font-size:1.9cqw;color:#8f85a6;max-width:60cqw}
 :focus-visible{outline:2px solid #cdb4ff;outline-offset:3px}
 </style>
 </head>
 <body>
 <div class="b"><img src="logo.png" alt=""><b>Live Komunitas</b><span class="sp"></span><a href="index.html">Kembali</a><button id="fs">Layar penuh</button></div>
-<div id="w"><div id="s"></div></div>
+<div id="w">
+  <div class="st"><div id="s" hidden></div><button id="snd" hidden>Aktifkan suara narator</button></div>
+  <div id="off">
+    <img src="logo.png" alt="">
+    <h2>Live stream belum dimulai</h2>
+    <p>Siaran akan tampil di sini saat admin memulai. Halaman ini otomatis berganti, tidak perlu refresh.</p>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -31,11 +45,52 @@ body{background:#000;color:#ddd6ea;font:16px Barlow,sans-serif;min-height:100vh;
 <script src="sc-data.js"></script>
 <script src="siaran.js"></script>
 <script>
-var sv = Siaran.mount(document.getElementById("s"));
+var sv = null, curM = null, audioOn = false, lastNews = null, lastSet = null;
+var box = document.getElementById("s"), off = document.getElementById("off"), snd = document.getElementById("snd");
+
+function suaraTersedia() {
+  var on = lastSet ? lastSet.suara : Siaran.DEF.suara;
+  return on !== false && !!window.speechSynthesis;
+}
+function tombol() { snd.hidden = !sv || !suaraTersedia(); }
+
 news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
-  sv.news(s.docs.map(function (d) { return d.data(); }));
+  lastNews = s.docs.map(function (d) { return d.data(); });
+  if (sv) sv.news(lastNews);
 }, function () {});
-pengaturan.onSnapshot(function (d) { sv.set(d.exists ? d.data() : {}); }, function () { sv.set({}); });
+
+pengaturan.onSnapshot(function (d) {
+  lastSet = d.exists ? d.data() : {};
+  if (sv) sv.set(lastSet);
+  tombol();
+}, function () { lastSet = {}; if (sv) sv.set({}); tombol(); });
+
+/* status siaran: realtime, plus cek ulang tiap 10 detik sebagai cadangan */
+function terapkan(d) {
+  var x = d.exists ? d.data({ serverTimestamps: "estimate" }) : {};
+  var on = x.aktif === true;
+  var m = x.mulai && x.mulai.toMillis ? x.mulai.toMillis() : (x.ts || 1);
+  off.hidden = on;
+  box.hidden = !on;
+  if (on && (!sv || m !== curM)) {
+    if (sv) sv.destroy();
+    curM = m;
+    sv = Siaran.mount(box, { mulai: m });
+    if (lastSet) sv.set(lastSet);
+    if (lastNews) sv.news(lastNews);
+    if (audioOn) sv.suara(true);
+  }
+  if (!on && sv) { sv.destroy(); sv = null; curM = null; }
+  tombol();
+}
+statusLive.onSnapshot(terapkan, function () { off.hidden = false; box.hidden = true; });
+setInterval(function () { statusLive.get().then(terapkan).catch(function () {}); }, 10000);
+
+snd.onclick = function () {
+  audioOn = !audioOn;
+  if (sv) sv.suara(audioOn);
+  snd.textContent = audioOn ? "Matikan suara narator" : "Aktifkan suara narator";
+};
 document.getElementById("fs").onclick = function () {
   var w = document.getElementById("w");
   if (document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen();

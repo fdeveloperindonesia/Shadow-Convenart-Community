@@ -64,6 +64,11 @@ h2{font-size:32px;margin-bottom:28px}
 .mc input::placeholder{color:#4b4263}
 .salin{margin-top:18px;border:0;cursor:pointer;font:600 16px Barlow,sans-serif}
 .cat{margin-top:12px;color:var(--dim);font-size:15px;max-width:520px}
+ .lv{display:flex;width:fit-content;align-items:center;gap:10px;margin-top:24px;border:1px solid var(--edge);background:#0b0615;padding:8px 14px;font-size:15px;color:var(--dim)}
+.lv i{width:9px;height:9px;border-radius:50%;background:#5b5170}
+.lv.on{border-color:#d3203f;color:#fff}
+.lv.on i{background:#ff3b5c;animation:k 1.4s infinite}
+.lv a{color:var(--lav);margin-left:6px;font-weight:600}
 footer{padding:30px 0;color:var(--dim);font-size:14px}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero img{order:-1;max-width:230px;justify-self:start}.aturan{columns:1}.adm{grid-template-columns:1fr}.adm div+div{border-left:0;border-top:1px solid var(--edge)}.top .h{display:none}.mc label{grid-template-columns:100px 1fr}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
@@ -80,6 +85,7 @@ footer{padding:30px 0;color:var(--dim);font-size:14px}
     <h1>Shadow<br>Covenant</h1>
     <q>From the shadows, we rise. United in darkness, stronger together.</q>
     <a class="go" href="https://chat.whatsapp.com/K2vpqfCqupQ2hA5EemWUMY?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Gabung grup WhatsApp</a><a class="go alt" href="#kartu">Member card</a>
+    <div class="lv" id="lv"><i></i><span>Live stream belum dimulai</span></div>
   </div>
   <img src="logo.png" alt="Logo Shadow Covenant">
 </div></header>
@@ -150,6 +156,14 @@ news.orderBy("ts","desc").limit(40).onSnapshot(function(s){
   el.innerHTML=s.docs.map(function(d){var n=d.data();
     return "<li><time>"+waktu(n.ts)+"</time><span class='k'>"+esc(n.cat)+"</span><h3>"+esc(n.title)+"</h3><p>"+esc(n.body)+"</p></li>"}).join("");
 },function(){document.getElementById("tl").innerHTML='<li class="kosong">Berita belum bisa dimuat. Coba lagi nanti.</li>'});
+
+function cekLive(d){
+  var on=d.exists&&d.data().aktif===true, el=document.getElementById("lv");
+  el.className="lv"+(on?" on":"");
+  el.innerHTML=on?'<i></i><span>Live sedang berlangsung</span><a href="live.html">Tonton</a>':'<i></i><span>Live stream belum dimulai</span>';
+}
+statusLive.onSnapshot(cekLive,function(){});
+setInterval(function(){statusLive.get().then(cekLive).catch(function(){})},10000);
 
 document.getElementById("mc").addEventListener("submit",function(e){
   e.preventDefault();

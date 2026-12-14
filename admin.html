@@ -31,6 +31,7 @@ button,.bt{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;padding:11px 
 button:hover,.bt:hover{background:#a070ff}
 .g{background:none;color:var(--bone);box-shadow:inset 0 0 0 1px var(--edge);clip-path:none}
 .g:hover{background:#150d26}
+button:disabled{opacity:.4;cursor:default}
 .h{padding:4px 12px;font-size:14px;background:none;color:#ff7b93;box-shadow:inset 0 0 0 1px #ff7b9355;clip-path:none}
 .m{min-height:22px;font-size:15px;color:var(--lav)}
 .m.e{color:#ff7b93}
@@ -82,9 +83,15 @@ button:hover,.bt:hover{background:#a070ff}
       <nav class="tabs sub" id="t2"><button data-p="pv" class="on">1. Preview siaran</button><button data-p="st">2. Pengaturan</button></nav>
 
       <div id="p-pv">
+        <div class="act">
+          <span class="m" id="sl" style="min-height:0">Memeriksa status siaran...</span>
+          <button id="go">Mulai siaran</button>
+          <button class="g" id="end">Akhiri siaran</button>
+        </div>
         <div id="pv"></div>
         <div class="act">
           <button class="g" id="rp">Putar ulang</button>
+          <button class="g" id="au">Nyalakan suara preview</button>
           <a class="bt" href="live.html" target="_blank" rel="noopener">Buka halaman siaran</a>
         </div>
         <p class="m">Preview mengikuti isian di tab Pengaturan. Siaran publik baru berubah setelah kamu klik Simpan.</p>
@@ -141,6 +148,10 @@ var FORM = [
     ["aksen", "Warna aksen", "color"],
     ["ticker", "Teks berjalan (kosongkan agar otomatis dari judul berita)", "area"],
     ["tickerKec", "Kecepatan teks berjalan", "range", 1, 10, 1]]],
+  ["Narator", [
+    ["suara", "Aktifkan suara narator (membaca berita)", "check"],
+    ["suaraKec", "Kecepatan bicara (%)", "range", 70, 140, 5],
+    ["sapaan", "Kalimat pembuka narator", "text"]]],
   ["Animasi", [
     ["anim", "Gaya tampil berita", "select", [["geser", "Geser dari kiri"], ["naik", "Naik dari bawah"], ["pudar", "Pudar"], ["zoom", "Zoom"]]]]],
   ["Jeda", [
@@ -194,6 +205,21 @@ $("sm").onclick = function () {
   .catch(function () { m.className = "m e"; m.textContent = "Gagal menyimpan. Cek aturan Firestore untuk koleksi settings."; });
 };
 $("rs").onclick = function () { isi({}); dirty = true; pv.set(baca()); $("st").className = "m"; $("st").textContent = "Pengaturan bawaan dipakai. Klik Simpan untuk menerapkan."; };
+statusLive.onSnapshot(function (d) {
+  var on = d.exists && d.data().aktif === true;
+  $("sl").textContent = on ? "Siaran sedang LIVE di halaman publik." : "Siaran belum dimulai. Halaman publik menampilkan belum dimulai.";
+  $("go").disabled = on; $("end").disabled = !on;
+}, function () {});
+function setLive(v) {
+  statusLive.set(v ? { aktif: true, ts: Date.now(), mulai: firebase.firestore.FieldValue.serverTimestamp() } : { aktif: false, ts: Date.now() }).catch(function () { $("sl").textContent = "Gagal mengubah status. Cek login dan aturan Firestore."; });
+}
+$("go").onclick = function () { setLive(true); };
+$("end").onclick = function () { if (confirm("Akhiri siaran sekarang?")) setLive(false); };
+var aud = false;
+$("au").onclick = function () {
+  aud = !aud; pv.suara(aud);
+  this.textContent = aud ? "Matikan suara preview" : "Nyalakan suara preview";
+};
 $("rp").onclick = function () { pv.restart(); };
 
 /* login */
