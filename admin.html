@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Shadow Covenant</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07050b;--edge:#2b1b4a;--vio:#8a4dff;--lav:#cdb4ff;--bone:#ddd6ea;--dim:#8f85a6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--bone);font:17px/1.6 Barlow,sans-serif}
+h1,h2{font-family:Cinzel,serif;font-weight:800}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:30px 22px 60px}
+.bar{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--edge);margin-bottom:30px}
+.bar img{height:38px}
+.bar a{margin-left:auto;color:var(--dim);font-size:15px}
+h2{font-size:24px;margin-bottom:16px}
+form{display:grid;gap:14px;margin-bottom:40px}
+label{display:grid;gap:4px;font-size:15px;color:var(--dim)}
+input,select,textarea{background:#0f0a18;border:1px solid var(--edge);color:#fff;font:17px Barlow,sans-serif;padding:10px 12px}
+textarea{min-height:140px;resize:vertical}
+button{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;padding:11px 26px;background:var(--vio);color:#fff;justify-self:start;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+button:hover{background:#a070ff}
+.g{background:none;color:var(--bone);box-shadow:inset 0 0 0 1px var(--edge);clip-path:none}
+.h{padding:4px 12px;font-size:14px;background:none;color:#ff7b93;box-shadow:inset 0 0 0 1px #ff7b9355;clip-path:none}
+.m{min-height:22px;font-size:15px;color:var(--lav)}
+.m.e{color:#ff7b93}
+.r{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
+.r div{flex:1}
+.r small{color:var(--dim)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="bar"><img src="logo.png" alt=""><h1 style="font-size:20px">Admin</h1><a href="index.html">Ke website</a></div>
+
+  <form id="lg">
+    <h2>Masuk</h2>
+    <label>Email<input type="email" id="em" required autocomplete="username"></label>
+    <label>Password<input type="password" id="pw" required autocomplete="current-password"></label>
+    <button>Masuk</button>
+    <div class="m e" id="le" role="alert"></div>
+  </form>
+
+  <div id="pn" hidden>
+    <form id="pf">
+      <h2>Tulis berita</h2>
+      <label>Kategori<select id="ct"><option>Pengumuman</option><option>Info Roblox</option><option>Event</option><option>Update game</option><option>Komunitas</option></select></label>
+      <label>Judul<input id="ti" required maxlength="120"></label>
+      <label>Isi<textarea id="bo" maxlength="2000"></textarea></label>
+      <button>Terbitkan</button>
+      <div class="m" id="pm" role="status"></div>
+    </form>
+    <h2>Sudah terbit</h2>
+    <div id="ls"></div>
+    <p style="margin-top:30px"><button class="g" id="ko">Keluar</button></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="sc-data.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var unsub=null;
+
+auth.onAuthStateChanged(function(u){
+  $("lg").hidden=!!u;$("pn").hidden=!u;
+  if(unsub){unsub();unsub=null}
+  if(u){unsub=news.orderBy("ts","desc").limit(40).onSnapshot(function(s){
+    $("ls").innerHTML=s.empty?"<small>Belum ada berita.</small>":s.docs.map(function(d){var n=d.data();
+      return '<div class="r"><div><b>'+esc(n.title)+'</b><br><small>'+esc(n.cat)+' · '+waktu(n.ts)+'</small></div><button class="h" data-id="'+d.id+'">Hapus</button></div>'}).join("");
+  })}
+});
+
+$("lg").onsubmit=function(e){
+  e.preventDefault();$("le").textContent="";
+  auth.signInWithEmailAndPassword($("em").value,$("pw").value).then(function(){$("pw").value=""})
+  .catch(function(){$("le").textContent="Email atau password salah."});
+};
+$("ko").onclick=function(){auth.signOut()};
+
+$("pf").onsubmit=function(e){
+  e.preventDefault();var m=$("pm");m.className="m";
+  news.add({cat:$("ct").value,title:$("ti").value.trim(),body:$("bo").value.trim(),ts:Date.now()})
+  .then(function(){$("ti").value="";$("bo").value="";m.textContent="Berita terbit."})
+  .catch(function(){m.className="m e";m.textContent="Gagal menerbitkan. Cek aturan Firestore dan status login."});
+};
+
+$("ls").onclick=function(e){
+  var id=e.target.getAttribute("data-id");
+  if(id&&confirm("Hapus berita ini?"))news.doc(id).delete();
+};
+</script>
+</body>
+</html>
