@@ -6,31 +6,47 @@
 <meta name="robots" content="noindex">
 <title>Admin | Shadow Covenant</title>
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#07050b;--edge:#2b1b4a;--vio:#8a4dff;--lav:#cdb4ff;--bone:#ddd6ea;--dim:#8f85a6}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ink);color:var(--bone);font:17px/1.6 Barlow,sans-serif}
-h1,h2{font-family:Cinzel,serif;font-weight:800}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:800}
 :focus-visible{outline:2px solid var(--lav);outline-offset:3px}
-.w{max-width:680px;margin:0 auto;padding:30px 22px 60px}
-.bar{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--edge);margin-bottom:30px}
+.w{max-width:940px;margin:0 auto;padding:30px 22px 60px}
+.bar{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--edge);margin-bottom:22px}
 .bar img{height:38px}
 .bar a{margin-left:auto;color:var(--dim);font-size:15px}
 h2{font-size:24px;margin-bottom:16px}
-form{display:grid;gap:14px;margin-bottom:40px}
+h3{font-size:16px;margin-bottom:12px;color:var(--lav)}
+form,.col{display:grid;gap:14px;margin-bottom:40px;max-width:680px}
 label{display:grid;gap:4px;font-size:15px;color:var(--dim)}
+label.ck{grid-template-columns:auto 1fr;align-items:center;gap:10px;color:var(--bone)}
 input,select,textarea{background:#0f0a18;border:1px solid var(--edge);color:#fff;font:17px Barlow,sans-serif;padding:10px 12px}
-textarea{min-height:140px;resize:vertical}
-button{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;padding:11px 26px;background:var(--vio);color:#fff;justify-self:start;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-button:hover{background:#a070ff}
+input[type=range]{padding:0;accent-color:var(--vio)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--vio)}
+input[type=color]{height:42px;padding:3px}
+textarea{min-height:110px;resize:vertical}
+button,.bt{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;padding:11px 26px;background:var(--vio);color:#fff;justify-self:start;text-decoration:none;display:inline-block;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+button:hover,.bt:hover{background:#a070ff}
 .g{background:none;color:var(--bone);box-shadow:inset 0 0 0 1px var(--edge);clip-path:none}
+.g:hover{background:#150d26}
 .h{padding:4px 12px;font-size:14px;background:none;color:#ff7b93;box-shadow:inset 0 0 0 1px #ff7b9355;clip-path:none}
 .m{min-height:22px;font-size:15px;color:var(--lav)}
 .m.e{color:#ff7b93}
 .r{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
 .r div{flex:1}
 .r small{color:var(--dim)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin-bottom:26px}
+.tabs button{background:none;color:var(--dim);clip-path:none;padding:10px 20px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:#fff;background:none}
+.tabs button.on{color:#fff;border-bottom-color:var(--vio)}
+.tabs.sub button{font-size:15px;padding:8px 16px}
+#pv{max-width:880px;border:1px solid var(--edge);margin-bottom:14px}
+.act{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px 40px;margin-bottom:26px}
+.gr>div{display:grid;gap:14px;align-content:start}
+.v{color:var(--lav);font-weight:600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -47,16 +63,43 @@ button:hover{background:#a070ff}
   </form>
 
   <div id="pn" hidden>
-    <form id="pf">
-      <h2>Tulis berita</h2>
-      <label>Kategori<select id="ct"><option>Pengumuman</option><option>Info Roblox</option><option>Event</option><option>Update game</option><option>Komunitas</option></select></label>
-      <label>Judul<input id="ti" required maxlength="120"></label>
-      <label>Isi<textarea id="bo" maxlength="2000"></textarea></label>
-      <button>Terbitkan</button>
-      <div class="m" id="pm" role="status"></div>
-    </form>
-    <h2>Sudah terbit</h2>
-    <div id="ls"></div>
+    <nav class="tabs" id="t1"><button data-p="berita" class="on">Berita</button><button data-p="live">Live Komunitas</button></nav>
+
+    <section id="p-berita">
+      <form id="pf">
+        <h2>Tulis berita</h2>
+        <label>Kategori<select id="ct"><option>Pengumuman</option><option>Info Roblox</option><option>Event</option><option>Update game</option><option>Komunitas</option></select></label>
+        <label>Judul<input id="ti" required maxlength="120"></label>
+        <label>Isi<textarea id="bo" maxlength="2000"></textarea></label>
+        <button>Terbitkan</button>
+        <div class="m" id="pm" role="status"></div>
+      </form>
+      <h2>Sudah terbit</h2>
+      <div id="ls" class="col"></div>
+    </section>
+
+    <section id="p-live" hidden>
+      <nav class="tabs sub" id="t2"><button data-p="pv" class="on">1. Preview siaran</button><button data-p="st">2. Pengaturan</button></nav>
+
+      <div id="p-pv">
+        <div id="pv"></div>
+        <div class="act">
+          <button class="g" id="rp">Putar ulang</button>
+          <a class="bt" href="live.html" target="_blank" rel="noopener">Buka halaman siaran</a>
+        </div>
+        <p class="m">Preview mengikuti isian di tab Pengaturan. Siaran publik baru berubah setelah kamu klik Simpan.</p>
+      </div>
+
+      <div id="p-st" hidden>
+        <div class="gr" id="fm"></div>
+        <div class="act">
+          <button id="sm">Simpan dan terapkan</button>
+          <button class="g" id="rs">Kembalikan bawaan</button>
+        </div>
+        <div class="m" id="st" role="status"></div>
+      </div>
+    </section>
+
     <p style="margin-top:30px"><button class="g" id="ko">Keluar</button></p>
   </div>
 </div>
@@ -65,36 +108,130 @@ button:hover{background:#a070ff}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="sc-data.js"></script>
+<script src="siaran.js"></script>
 <script>
-var $=function(i){return document.getElementById(i)};
-var unsub=null;
+var $ = function (i) { return document.getElementById(i); };
+var unsub = null, pv = Siaran.mount($("pv")), dirty = false;
 
-auth.onAuthStateChanged(function(u){
-  $("lg").hidden=!!u;$("pn").hidden=!u;
-  if(unsub){unsub();unsub=null}
-  if(u){unsub=news.orderBy("ts","desc").limit(40).onSnapshot(function(s){
-    $("ls").innerHTML=s.empty?"<small>Belum ada berita.</small>":s.docs.map(function(d){var n=d.data();
-      return '<div class="r"><div><b>'+esc(n.title)+'</b><br><small>'+esc(n.cat)+' · '+waktu(n.ts)+'</small></div><button class="h" data-id="'+d.id+'">Hapus</button></div>'}).join("");
-  })}
+/* tab */
+function tabs(nav) {
+  nav.onclick = function (e) {
+    var p = e.target.getAttribute("data-p");
+    if (!p) return;
+    [].forEach.call(nav.children, function (b) {
+      var on = b === e.target;
+      b.classList.toggle("on", on);
+      $("p-" + b.getAttribute("data-p")).hidden = !on;
+    });
+  };
+}
+tabs($("t1")); tabs($("t2"));
+
+/* form pengaturan */
+var FORM = [
+  ["Intro", [
+    ["intro", "Tampilkan intro di awal siaran", "check"],
+    ["introJudul", "Judul intro", "text"],
+    ["introSub", "Teks di bawah judul", "text"],
+    ["introDetik", "Lama intro (detik)", "range", 2, 15, 1]]],
+  ["Teks", [
+    ["label", "Label siaran", "text"],
+    ["ukuranJudul", "Ukuran judul berita (%)", "range", 70, 140, 5],
+    ["ukuranIsi", "Ukuran isi berita (%)", "range", 70, 140, 5],
+    ["aksen", "Warna aksen", "color"],
+    ["ticker", "Teks berjalan (kosongkan agar otomatis dari judul berita)", "area"],
+    ["tickerKec", "Kecepatan teks berjalan", "range", 1, 10, 1]]],
+  ["Animasi", [
+    ["anim", "Gaya tampil berita", "select", [["geser", "Geser dari kiri"], ["naik", "Naik dari bawah"], ["pudar", "Pudar"], ["zoom", "Zoom"]]]]],
+  ["Jeda", [
+    ["tampil", "Lama tiap berita tampil (detik)", "range", 3, 60, 1],
+    ["jeda", "Jeda antar berita (detik)", "range", 0, 10, 1],
+    ["jumlah", "Jumlah berita yang ditayangkan", "range", 1, 30, 1]]]
+];
+var KEYS = Object.keys(Siaran.DEF);
+
+$("fm").innerHTML = FORM.map(function (g) {
+  return "<div><h3>" + g[0] + "</h3>" + g[1].map(function (f) {
+    var k = f[0], id = "s_" + k, h;
+    if (f[2] === "check") return '<label class="ck"><input type="checkbox" id="' + id + '">' + f[1] + "</label>";
+    if (f[2] === "range") h = '<input type="range" id="' + id + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '">';
+    else if (f[2] === "area") h = '<textarea id="' + id + '" maxlength="600"></textarea>';
+    else if (f[2] === "select") h = '<select id="' + id + '">' + f[3].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
+    else h = '<input type="' + f[2] + '" id="' + id + '" maxlength="80">';
+    return "<label>" + f[1] + (f[2] === "range" ? ' <span class="v" id="v_' + k + '"></span>' : "") + h + "</label>";
+  }).join("") + "</div>";
+}).join("");
+
+function baca() {
+  var o = {};
+  KEYS.forEach(function (k) {
+    var e = $("s_" + k);
+    o[k] = e.type === "checkbox" ? e.checked : (e.type === "range" ? Number(e.value) : e.value);
+  });
+  return o;
+}
+function isi(o) {
+  KEYS.forEach(function (k) {
+    var e = $("s_" + k), v = o[k] != null ? o[k] : Siaran.DEF[k];
+    if (e.type === "checkbox") e.checked = !!v; else e.value = v;
+    var s = $("v_" + k); if (s) s.textContent = v;
+  });
+}
+isi({});
+pv.set(baca());
+
+$("fm").addEventListener("input", function () {
+  dirty = true;
+  var o = baca();
+  KEYS.forEach(function (k) { var s = $("v_" + k); if (s) s.textContent = o[k]; });
+  $("st").className = "m"; $("st").textContent = "Belum disimpan.";
+  pv.set(o);
 });
 
-$("lg").onsubmit=function(e){
-  e.preventDefault();$("le").textContent="";
-  auth.signInWithEmailAndPassword($("em").value,$("pw").value).then(function(){$("pw").value=""})
-  .catch(function(){$("le").textContent="Email atau password salah."});
+$("sm").onclick = function () {
+  var m = $("st"); m.className = "m";
+  pengaturan.set(baca()).then(function () { dirty = false; m.textContent = "Tersimpan. Siaran publik sudah memakai pengaturan ini."; })
+  .catch(function () { m.className = "m e"; m.textContent = "Gagal menyimpan. Cek aturan Firestore untuk koleksi settings."; });
 };
-$("ko").onclick=function(){auth.signOut()};
+$("rs").onclick = function () { isi({}); dirty = true; pv.set(baca()); $("st").className = "m"; $("st").textContent = "Pengaturan bawaan dipakai. Klik Simpan untuk menerapkan."; };
+$("rp").onclick = function () { pv.restart(); };
 
-$("pf").onsubmit=function(e){
-  e.preventDefault();var m=$("pm");m.className="m";
-  news.add({cat:$("ct").value,title:$("ti").value.trim(),body:$("bo").value.trim(),ts:Date.now()})
-  .then(function(){$("ti").value="";$("bo").value="";m.textContent="Berita terbit."})
-  .catch(function(){m.className="m e";m.textContent="Gagal menerbitkan. Cek aturan Firestore dan status login."});
+/* login */
+auth.onAuthStateChanged(function (u) {
+  $("lg").hidden = !!u; $("pn").hidden = !u;
+  if (unsub) { unsub(); unsub = null; }
+  if (u) {
+    unsub = news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
+      var arr = s.docs.map(function (d) { return d.data(); });
+      pv.news(arr);
+      $("ls").innerHTML = s.empty ? "<small>Belum ada berita.</small>" : s.docs.map(function (d) {
+        var n = d.data();
+        return '<div class="r"><div><b>' + esc(n.title) + "</b><br><small>" + esc(n.cat) + " · " + waktu(n.ts) + '</small></div><button class="h" data-id="' + d.id + '">Hapus</button></div>';
+      }).join("");
+    });
+    pengaturan.get().then(function (d) {
+      if (!dirty) { isi(d.exists ? d.data() : {}); pv.set(baca()); }
+    }).catch(function () {});
+  }
+});
+
+$("lg").onsubmit = function (e) {
+  e.preventDefault(); $("le").textContent = "";
+  auth.signInWithEmailAndPassword($("em").value, $("pw").value).then(function () { $("pw").value = ""; })
+  .catch(function () { $("le").textContent = "Email atau password salah."; });
+};
+$("ko").onclick = function () { auth.signOut(); };
+
+$("pf").onsubmit = function (e) {
+  e.preventDefault(); var m = $("pm"); m.className = "m";
+  news.add({ cat: $("ct").value, title: $("ti").value.trim(), body: $("bo").value.trim(), ts: Date.now() })
+  .then(function () { $("ti").value = ""; $("bo").value = ""; m.textContent = "Berita terbit."; })
+  .catch(function () { m.className = "m e"; m.textContent = "Gagal menerbitkan. Cek aturan Firestore dan status login."; });
 };
 
-$("ls").onclick=function(e){
-  var id=e.target.getAttribute("data-id");
-  if(id&&confirm("Hapus berita ini?"))news.doc(id).delete();
+$("ls").onclick = function (e) {
+  var id = e.target.getAttribute("data-id");
+  if (id && confirm("Hapus berita ini?")) news.doc(id).delete();
 };
 </script>
 </body>

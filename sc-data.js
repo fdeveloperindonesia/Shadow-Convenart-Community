@@ -22,3 +22,5 @@ function waktu(ts) {
     day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
   });
 }
+
+const pengaturan = db.collection("settings").doc("live");

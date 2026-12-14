@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Komunitas | Shadow Covenant</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#ddd6ea;font:16px Barlow,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.b{display:flex;gap:18px;align-items:center;padding:10px 18px;border-bottom:1px solid #2b1b4a;font-size:15px}
+.b img{height:28px}
+.b a,.b button{color:#8f85a6;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.b a:hover,.b button:hover{color:#cdb4ff}
+.b .sp{flex:1}
+#w{display:grid;place-items:center;background:#000;padding:14px}
+#s{width:min(100%,calc((100vh - 90px)*16/9))}
+#w:fullscreen{padding:0}
+#w:fullscreen #s{width:min(100vw,calc(100vh*16/9))}
+:focus-visible{outline:2px solid #cdb4ff;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="b"><img src="logo.png" alt=""><b>Live Komunitas</b><span class="sp"></span><a href="index.html">Kembali</a><button id="fs">Layar penuh</button></div>
+<div id="w"><div id="s"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="sc-data.js"></script>
+<script src="siaran.js"></script>
+<script>
+var sv = Siaran.mount(document.getElementById("s"));
+news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
+  sv.news(s.docs.map(function (d) { return d.data(); }));
+}, function () {});
+pengaturan.onSnapshot(function (d) { sv.set(d.exists ? d.data() : {}); }, function () { sv.set({}); });
+document.getElementById("fs").onclick = function () {
+  var w = document.getElementById("w");
+  if (document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen();
+};
+</script>
+</body>
+</html>
