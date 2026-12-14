@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Chat | Shadow Covenant</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chat.css">
+<style>
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:#232529}
+.kepala-atas{padding-top:7px;padding-bottom:7px;width:100%}
+.merek img{width:34px;height:34px}
+.ruang{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr) 220px}
+.sisi{background:#1b1c1f;color:#c9cad1;overflow-y:auto;padding:12px 8px}
+.sisi h2{font-size:15px;color:#989aa3;padding:0 8px 8px;font-stretch:100%}
+.sisi button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font-weight:600;padding:7px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sisi button:hover{background:#2a2d32}
+.sisi button[aria-current]{background:#35383f;color:#fff}
+.sisi i{font-style:normal;font-size:11px;font-weight:800;margin-left:6px;padding:0 5px;border-radius:3px;color:#fff}
+#atur{margin-top:14px;border-top:1px solid #34363c;padding-top:10px}
+@media(max-width:900px){
+ .ruang{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #anggota{display:none}
+ .kiri{display:flex;overflow-x:auto;padding:6px;gap:4px}
+ .kiri h2{display:none}
+ .kiri button{width:auto;white-space:nowrap}
+ #daftarCh,#atur{display:flex;gap:4px}
+ #atur{margin:0;border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="ruang">
+  <nav class="sisi kiri" aria-label="Channel"><h2>Channel</h2><div id="daftarCh"></div><div id="atur" hidden>
+    <button id="bKunci"></button><button id="bLambat"></button></div></nav>
+  <section id="chat"></section>
+  <aside class="sisi" id="anggota"><h2 id="jml">Online</h2><div id="orang"></div></aside>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script src="js/chat.js"></script>
+<script>
+kepala("chat");
+var channels = Chat.BAWAAN, online = [], lepasCh = null, uidLama = null, chat = null, cek = null;
+
+function gambarCh() {
+  var aktif = chat ? chat.channel() : "umum";
+  $("daftarCh").innerHTML = channels.map(function (c) {
+    return '<button data-c="' + esc(c.id) + '"' + (c.id === aktif ? ' aria-current="true"' : "") + "># " + esc(c.nama) + (c.kunci ? " (dikunci)" : "") + "</button>";
+  }).join("");
+  var c = channels.filter(function (x) { return x.id === aktif; })[0] || {};
+  $("bKunci").textContent = c.kunci ? "Buka kunci channel" : "Kunci channel";
+  $("bLambat").textContent = c.lambat ? "Mode lambat: " + c.lambat + " dtk" : "Mode lambat: mati";
+}
+function gambarOrang() {
+  if (!chat) return;
+  var p = chat.peran();
+  var urut = online.slice().sort(function (a, b) {
+    var n = function (x) { return p.admins[x.uid] ? 0 : p.mods[x.uid] ? 1 : 2; };
+    return n(a) - n(b) || a.nick.localeCompare(b.nick);
+  });
+  $("jml").textContent = "Online (" + urut.length + ")";
+  $("orang").innerHTML = urut.map(function (o) {
+    return '<button data-u="' + esc(o.uid) + '">' + esc(o.nick) +
+      (p.admins[o.uid] ? '<i class="l-admin">Admin</i>' : p.mods[o.uid] ? '<i class="l-mod">Mod</i>' : "") + "</button>";
+  }).join("");
+}
+/* daftar online dicek berkala, bukan realtime, supaya kuota baca Firestore hemat */
+function muatOnline() {
+  if (!uidLama || document.hidden) return;
+  var batas = firebase.firestore.Timestamp.fromMillis(Date.now() - 420000);
+  db.collection("users").where("lastSeen", ">", batas).limit(100).get().then(function (s) {
+    online = s.docs.map(function (d) { return { uid: d.id, nick: d.data().nick }; });
+    gambarOrang();
+  }).catch(function () {});
+}
+function peran(api) {
+  chat = api;
+  var p = api.peran();
+  $("atur").hidden = !p.staf;
+  var uid = p.profil ? p.saya.uid : null;
+  if (uid !== uidLama) { uidLama = uid; setTimeout(muatOnline, 800); }
+  gambarOrang(); gambarCh();
+}
+chat = Chat.mount($("chat"), { channel: "umum", onPeran: peran });
+gambarCh();
+setInterval(muatOnline, 180000);
+
+auth.onAuthStateChanged(function (u) {
+  if (lepasCh) { lepasCh(); lepasCh = null; }
+  if (!u) { uidLama = null; online = []; channels = Chat.BAWAAN; $("atur").hidden = true; gambarCh(); gambarOrang(); return; }
+  lepasCh = db.collection("channels").orderBy("urut").onSnapshot(function (s) {
+    channels = s.empty ? Chat.BAWAAN : s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+    if (!channels.some(function (c) { return c.id === chat.channel(); })) chat.pindah(channels[0].id);
+    gambarCh();
+  }, function () {});
+});
+$("daftarCh").onclick = function (e) {
+  var id = e.target.getAttribute("data-c");
+  if (id) { chat.pindah(id); gambarCh(); }
+};
+$("orang").onclick = function (e) {
+  var b = e.target.closest("button"), p = chat.peran();
+  if (!b || !p.staf) return;
+  var o = online.filter(function (x) { return x.uid === b.getAttribute("data-u"); })[0];
+  if (o) chat.menu({ uid: o.uid, nick: o.nick, text: "" });
+};
+function ubahCh(data) {
+  var id = chat.channel(), c = channels.filter(function (x) { return x.id === id; })[0] || {};
+  db.collection("channels").doc(id).set(Object.assign({ nama: c.nama || id, topik: c.topik || "", urut: c.urut || 9 }, data), { merge: true })
+    .catch(function () { alert("Gagal. Admin perlu membuka panel admin sekali supaya channel dibuat."); });
+}
+function chKini() { return channels.filter(function (x) { return x.id === chat.channel(); })[0] || {}; }
+$("bKunci").onclick = function () { ubahCh({ kunci: !chKini().kunci }); };
+$("bLambat").onclick = function () {
+  var pilih = [0, 5, 10, 30, 60], i = pilih.indexOf(chKini().lambat || 0);
+  ubahCh({ lambat: pilih[(i + 1) % pilih.length] });
+};
+</script>
+</body>
+</html>

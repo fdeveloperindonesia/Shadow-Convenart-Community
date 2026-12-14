@@ -4,140 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Covenant</title>
-<meta name="description" content="Komunitas Roblox Shadow Covenant. Dari bayangan, kami bangkit.">
+<meta name="description" content="Berita, siaran langsung, dan chat komunitas Roblox Shadow Covenant.">
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/event.css">
 <style>
-:root{--ink:#07050b;--ink2:#0f0a18;--edge:#2b1b4a;--vio:#8a4dff;--lav:#cdb4ff;--bone:#ddd6ea;--dim:#8f85a6}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--bone);font:17px/1.6 Barlow,sans-serif}
-h1,h2,h3{font-family:Cinzel,serif;font-weight:800;line-height:1.1}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
-.w{max-width:1000px;margin:0 auto;padding:0 22px}
-.top{border-bottom:1px solid var(--edge)}
-.top .w{display:flex;gap:26px;align-items:center;height:54px;font-size:15px}
-.top img{height:30px}
-.top a{text-decoration:none;color:var(--dim)}
-.top a:hover{color:var(--lav)}
-.top .sp{flex:1}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--edge)}
-.hero::before{content:"";position:absolute;right:-120px;top:-80px;width:620px;height:620px;background:radial-gradient(circle,#5b21c6 0,#2a0f5e66 38%,transparent 68%);filter:blur(20px)}
-.hero .w{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:70px}
-.hero h1{font-size:clamp(40px,8vw,84px);letter-spacing:.02em}
-.hero q{display:block;margin:22px 0 30px;color:var(--lav);font-size:19px;quotes:none;max-width:420px}
-.hero img{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 0 40px #7a3df0)}
-.go{display:inline-block;padding:12px 26px;background:var(--vio);color:#fff;text-decoration:none;font-weight:600;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.go:hover{background:#a070ff}
-.go.alt{background:none;box-shadow:inset 0 0 0 1px var(--vio);margin-left:6px}
-section{padding:64px 0;border-bottom:1px solid var(--edge)}
-h2{font-size:32px;margin-bottom:28px}
-.about{max-width:600px;font-size:19px}
-.strip{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--dim);margin:-14px 0 26px}
-.dot{width:9px;height:9px;border-radius:50%;background:#ff3b5c;animation:k 1.4s infinite}
-@keyframes k{50%{opacity:.25}}
-.tl{list-style:none;border-left:2px solid var(--edge);margin-left:6px}
-.tl li{position:relative;padding:0 0 30px 28px}
-.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;background:var(--vio);transform:rotate(45deg)}
-.tl time{font-size:13px;color:var(--dim)}
-.tl h3{font-size:21px;margin:2px 0 6px}
-.tl p{max-width:640px;white-space:pre-wrap}
-.tl .k{color:var(--vio);font-weight:600;font-size:13px;margin-left:8px}
-.kosong{color:var(--dim)}
-.aturan{list-style:none;columns:2;column-gap:56px;counter-reset:n}
-.aturan li{counter-increment:n;break-inside:avoid;padding:0 0 24px 52px;position:relative}
-.aturan li::before{content:counter(n);position:absolute;left:0;top:-4px;font:800 34px Cinzel,serif;color:var(--edge)}
-.aturan b{display:block;font-weight:600;color:#fff}
-.aturan span{color:var(--dim);font-size:16px}
-.adm{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--edge)}
-.adm div{padding:34px 30px}
-.adm div+div{border-left:1px solid var(--edge)}
-.adm h3{font-size:30px}
-.adm small{color:var(--dim)}
-.mc{max-width:520px;background:linear-gradient(160deg,#1a0f33,#0b0714);border:1px solid var(--vio);padding:26px 28px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
-.mc h3{font-size:19px}
-.mc em{display:block;color:var(--lav);font-size:15px;margin:2px 0 18px}
-.mc label{display:grid;grid-template-columns:130px 1fr;align-items:center;border-top:1px dashed var(--edge);padding:8px 0;font-size:15px;color:var(--dim)}
-.mc input,.mc select{background:none;border:0;color:#fff;font:17px Barlow,sans-serif;padding:4px 0;width:100%}
-.mc option{background:#0f0a18}
-.mc input::placeholder{color:#4b4263}
-.salin{margin-top:18px;border:0;cursor:pointer;font:600 16px Barlow,sans-serif}
-.cat{margin-top:12px;color:var(--dim);font-size:15px;max-width:520px}
- .lv{display:flex;width:fit-content;align-items:center;gap:10px;margin-top:24px;border:1px solid var(--edge);background:#0b0615;padding:8px 14px;font-size:15px;color:var(--dim)}
-.lv i{width:9px;height:9px;border-radius:50%;background:#5b5170}
-.lv.on{border-color:#d3203f;color:#fff}
-.lv.on i{background:#ff3b5c;animation:k 1.4s infinite}
-.lv a{color:var(--lav);margin-left:6px;font-weight:600}
-footer{padding:30px 0;color:var(--dim);font-size:14px}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero img{order:-1;max-width:230px;justify-self:start}.aturan{columns:1}.adm{grid-template-columns:1fr}.adm div+div{border-left:0;border-top:1px solid var(--edge)}.top .h{display:none}.mc label{grid-template-columns:100px 1fr}}
-@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+.kilat{background:var(--merah);color:#fff}
+.kilat .w{display:flex;gap:14px;align-items:center;min-height:42px}
+.kilat strong{white-space:nowrap}
+.kilat a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.atas{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:36px}
+.utama a{text-decoration:none;display:block}
+.utama figure{aspect-ratio:16/9;background:#000;margin-bottom:14px}
+.utama h1{font-size:clamp(30px,4.6vw,52px)}
+.utama a:hover h1,.daftar a:hover h3{text-decoration:underline;text-underline-offset:3px}
+.utama p{font:19px/1.55 var(--baca);color:#3a3a41;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13px;color:var(--abu)}
+.meta b{color:var(--ungu);margin-right:8px}
+figure{position:relative;overflow:hidden}
+figure img,figure video{width:100%;height:100%;object-fit:cover;display:block}
+figure.vid::after{content:"";position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#000c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13 10l12 7-12 7z' fill='white'/%3E%3C/svg%3E")}
+.samping{display:grid;gap:22px;align-content:start}
+.siaran{display:block;background:#000;color:#fff;text-decoration:none;padding:18px}
+.siaran h2{font-size:24px;margin:6px 0}
+.siaran small{color:#a5a5ad;font-size:14px}
+.siaran .st{font-weight:800;font-size:13px;color:#a5a5ad}
+.siaran.on{background:var(--merah)}
+.siaran.on .st,.siaran.on small{color:#fff}
+.ajak{border-top:4px solid var(--tinta);padding-top:12px}
+.ajak h2{font-size:22px}
+.ajak p{margin:6px 0 12px;color:var(--abu);font-size:15px}
+.ajak .tombol{margin:0 6px 6px 0}
+.judul{border-top:4px solid var(--tinta);padding-top:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
+.judul h2{font-size:28px}
+.saring{display:flex;flex-wrap:wrap;gap:6px}
+.saring button{background:none;color:var(--tinta);border-color:var(--garis);padding:5px 12px;font-size:13px}
+.saring button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.daftar{list-style:none}
+.daftar li{border-bottom:1px solid var(--garis)}
+.daftar a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:16px 0;text-decoration:none}
+.daftar h3{font-size:23px;margin:2px 0 4px}
+.daftar p{color:var(--abu);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:68ch}
+.daftar figure{width:190px;aspect-ratio:16/10;background:#000}
+.kosong{color:var(--abu);padding:14px 0}
+section{padding-top:44px}
+.aturan{columns:2;column-gap:48px;padding-left:24px}
+.aturan li{break-inside:avoid;margin-bottom:14px;padding-left:6px}
+.aturan li::marker{font-weight:900;font-size:19px;color:var(--ungu)}
+.aturan b{display:block}
+.aturan span{color:var(--abu);font-size:15px}
+.dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+.admin{list-style:none}
+.admin li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--garis)}
+.admin b{font-size:20px;font-stretch:78%}
+.kartu{background:#000;color:#fff;padding:22px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.kartu .kop{grid-column:1/-1;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--ungu);padding-bottom:10px}
+.kartu .kop img{width:54px;height:54px}
+.kartu .kop h3{font-size:22px}
+.kartu .kop small{color:#a5a5ad}
+.kartu button{grid-column:1/-1;background:#fff;color:#000;border-color:#fff}
+.kartu button:hover{background:var(--ungu-muda)}
+@media(max-width:820px){.atas,.dua{grid-template-columns:1fr}.aturan{columns:1}.daftar figure{width:112px}.daftar h3{font-size:19px}.daftar p{display:none}.kartu{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><div class="w">
-  <img src="logo.png" alt="SC"><span class="sp"></span>
-  <a href="live.html">Live</a><a href="#berita">Berita</a><a href="#aturan" class="h">Peraturan</a><a href="#admin" class="h">Admin</a><a href="#kartu">Member card</a>
-</div></div>
+<div class="kilat" id="kilat" hidden><div class="w"><strong>Terkini</strong><a id="kilatIsi" href="#berita"></a></div></div>
 
-<header class="hero"><div class="w">
-  <div>
-    <h1>Shadow<br>Covenant</h1>
-    <q>From the shadows, we rise. United in darkness, stronger together.</q>
-    <a class="go" href="https://chat.whatsapp.com/K2vpqfCqupQ2hA5EemWUMY?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Gabung grup WhatsApp</a><a class="go alt" href="#kartu">Member card</a>
-    <div class="lv" id="lv"><i></i><span>Live stream belum dimulai</span></div>
+<a class="pita" id="pita" href="event.html" hidden><div class="w"><h2 id="pitaJudul"></h2><div class="hitung" id="pitaHitung"></div></div></a>
+
+<main class="w">
+  <div class="atas">
+    <article class="utama" id="utama"><p class="kosong">Memuat berita…</p></article>
+    <aside class="samping">
+      <a class="siaran" id="kotakLive" href="live.html"><span class="st">Siaran mati</span><h2>Live Komunitas</h2><small>Belum ada siaran sekarang.</small></a>
+      <div class="ajak">
+        <h2>Ngobrol bareng member</h2>
+        <p>Chat realtime, cukup pilih nama panggilan. Tidak perlu daftar.</p>
+        <a class="tombol" href="chat.html">Buka chat</a>
+        <a class="tombol polos" id="wa" target="_blank" rel="noopener">Grup WhatsApp</a>
+      </div>
+    </aside>
   </div>
-  <img src="logo.png" alt="Logo Shadow Covenant">
-</div></header>
 
-<section><div class="w">
-  <p class="about">Tempat berkumpulnya para member Shadow Covenant untuk ngobrol, berbagi info, main bareng di Roblox, dan mempererat persaudaraan. Kami menjaga ruang ini tetap aman, solid, dan saling menghargai.</p>
-</div></section>
+  <section id="berita">
+    <div class="judul"><h2>Berita komunitas</h2><div class="saring" id="saring"></div></div>
+    <ul class="daftar" id="daftar"></ul>
+  </section>
 
-<section id="berita"><div class="w">
-  <h2>Berita komunitas</h2>
-  <div class="strip"><i class="dot"></i>Live. Berita baru muncul sendiri tanpa refresh.</div>
-  <ul class="tl" id="tl"><li class="kosong">Memuat…</li></ul>
-</div></section>
+  <section id="aturan">
+    <div class="judul"><h2>Peraturan group</h2></div>
+    <ol class="aturan" id="ar"></ol>
+  </section>
 
-<section id="aturan"><div class="w">
-  <h2>Peraturan group</h2>
-  <ol class="aturan" id="ar"></ol>
-</div></section>
-
-<section id="admin"><div class="w">
-  <h2>Admin</h2>
-  <div class="adm">
-    <div><h3>Daniel Caesar</h3><small>Admin</small></div>
-    <div><h3>Unknown</h3><small>Admin</small></div>
-  </div>
-  <p class="cat" style="margin-top:16px">Keputusan admin dan leader bersifat final, demi kebaikan bersama.</p>
-</div></section>
-
-<section id="kartu"><div class="w">
-  <h2>Perkenalan</h2>
-  <form class="mc" id="mc" autocomplete="off">
-    <h3>Shadow Covenant – Member Card</h3>
-    <em>“From the shadows, we rise.”</em>
-    <label>Username Roblox<input name="u" required></label>
-    <label>Nama panggilan<input name="n" required></label>
-    <label>Status<select name="s"><option>Pelajar</option><option>Pekerja</option><option>Mahasiswa</option><option>Lainnya</option></select></label>
-    <label>Asal kota<input name="k" required></label>
-    <label>Umur<input name="a" type="number" min="5" max="99" required></label>
-    <label>Gender<select name="g"><option>Laki-laki</option><option>Perempuan</option></select></label>
-    <button class="go salin" type="submit">Salin kartu</button>
-  </form>
-  <p class="cat">Isi kartu, salin, lalu kirim ke admin saat masuk grup untuk perkenalan. <a href="https://chat.whatsapp.com/K2vpqfCqupQ2hA5EemWUMY?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" style="color:var(--lav)">Buka grup WhatsApp</a></p>
-</div></section>
+  <section class="dua">
+    <div id="admin">
+      <div class="judul"><h2>Admin</h2></div>
+      <ul class="admin"><li><b>Daniel Caesar</b><span class="meta">Admin</span></li><li><b>Unknown</b><span class="meta">Admin</span></li></ul>
+      <p class="meta" style="margin-top:12px">Keputusan admin dan leader bersifat final, demi kebaikan bersama.</p>
+      <p style="margin-top:22px;max-width:52ch">Shadow Covenant adalah tempat para member ngobrol, berbagi info, main bareng di Roblox, dan mempererat persaudaraan. Kami menjaga ruang ini tetap aman, solid, dan saling menghargai.</p>
+    </div>
+    <div id="kartu">
+      <div class="judul"><h2>Perkenalan member</h2></div>
+      <form class="kartu" id="mc" autocomplete="off">
+        <div class="kop"><img src="logo.png" alt=""><div><h3>Member card</h3><small>From the shadows, we rise.</small></div></div>
+        <label>Username Roblox<input name="u" required maxlength="40"></label>
+        <label>Nama panggilan<input name="n" required maxlength="40"></label>
+        <label>Status<select name="s"><option>Pelajar</option><option>Pekerja</option><option>Mahasiswa</option><option>Lainnya</option></select></label>
+        <label>Asal kota<input name="k" required maxlength="40"></label>
+        <label>Umur<input name="a" type="number" min="5" max="99" required></label>
+        <label>Gender<select name="g"><option>Laki-laki</option><option>Perempuan</option></select></label>
+        <button type="submit">Salin kartu</button>
+      </form>
+      <p class="meta" style="margin-top:10px">Salin kartunya, lalu kirim ke admin di grup WhatsApp. Data ini tidak disimpan di website.</p>
+    </div>
+  </section>
+</main>
 
 <footer><div class="w">Shadow Covenant. Be part of the covenant, not the chaos.</div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="sc-data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script src="js/event.js"></script>
 <script>
-var aturan=[
+kepala("beranda");
+$("wa").href = SC_WA;
+
+var berhenti = null;
+Acara.dengar(function (e) {
+  var on = Acara.tayang(e);
+  if (berhenti) berhenti();
+  $("pita").hidden = !on;
+  if (!on) return;
+  $("pitaJudul").textContent = e.judul;
+  berhenti = Acara.hitung($("pitaHitung"), e.waktu);
+});
+
+var aturan = [
 ["Saling menghormati","Tidak ada ruang untuk hinaan, merendahkan, atau memicu konflik."],
 ["Tidak spam","Hindari pesan, sticker, atau media berlebihan yang mengganggu kenyamanan."],
 ["Tidak kirim konten negatif","Kebencian, kekerasan, atau konten tidak pantas tidak diperbolehkan."],
@@ -148,31 +153,49 @@ var aturan=[
 ["Jaga kenyamanan bersama","Setiap member berhak merasa aman. Ada masalah? Selesaikan baik-baik atau hubungi admin."],
 ["What stays here, stays here","Privasi member adalah prioritas. Jangan sebarkan isi grup ke luar."],
 ["Be part of the covenant, not the chaos","Jadilah bagian dari kekuatan, bukan sumber masalah."]];
-document.getElementById("ar").innerHTML=aturan.map(function(r){return "<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"}).join("");
+$("ar").innerHTML = aturan.map(function (r) { return "<li><b>" + r[0] + "</b><span>" + r[1] + "</span></li>"; }).join("");
 
-news.orderBy("ts","desc").limit(40).onSnapshot(function(s){
-  var el=document.getElementById("tl");
-  if(s.empty){el.innerHTML='<li class="kosong">Belum ada berita.</li>';return}
-  el.innerHTML=s.docs.map(function(d){var n=d.data();
-    return "<li><time>"+waktu(n.ts)+"</time><span class='k'>"+esc(n.cat)+"</span><h3>"+esc(n.title)+"</h3><p>"+esc(n.body)+"</p></li>"}).join("");
-},function(){document.getElementById("tl").innerHTML='<li class="kosong">Berita belum bisa dimuat. Coba lagi nanti.</li>'});
-
-function cekLive(d){
-  var on=d.exists&&d.data().aktif===true, el=document.getElementById("lv");
-  el.className="lv"+(on?" on":"");
-  el.innerHTML=on?'<i></i><span>Live sedang berlangsung</span><a href="live.html">Tonton</a>':'<i></i><span>Live stream belum dimulai</span>';
+var semua = [], pilih = "Semua";
+function meta(n) { return '<div class="meta"><b>' + esc(n.cat) + "</b><time>" + waktu(n.ts) + "</time></div>"; }
+function link(n) { return "berita.html?id=" + encodeURIComponent(n.id); }
+function gambar() {
+  var u = semua[0];
+  $("kilat").hidden = !u;
+  if (!u) { $("utama").innerHTML = '<h1>Belum ada berita</h1><p>Berita dari admin akan muncul di sini tanpa perlu refresh.</p>'; }
+  else {
+    $("kilatIsi").textContent = u.title; $("kilatIsi").href = link(u);
+    $("utama").innerHTML = '<a href="' + link(u) + '">' + thumb(u) + meta(u) + "<h1>" + esc(u.title) + "</h1><p>" + esc(u.body) + "</p></a>";
+  }
+  var kat = ["Semua"].concat(semua.map(function (n) { return n.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+  if (kat.indexOf(pilih) < 0) pilih = "Semua";
+  $("saring").innerHTML = kat.map(function (k) { return '<button aria-pressed="' + (k === pilih) + '" data-k="' + esc(k) + '">' + esc(k) + "</button>"; }).join("");
+  var list = pilih === "Semua" ? semua.slice(1) : semua.filter(function (n) { return n.cat === pilih; });
+  $("daftar").innerHTML = list.length ? list.map(function (n) {
+    return '<li><a href="' + link(n) + '"><div>' + meta(n) + "<h3>" + esc(n.title) + "</h3><p>" + esc(n.body) + "</p></div>" + thumb(n) + "</a></li>";
+  }).join("") : '<li class="kosong">Belum ada berita lain.</li>';
 }
-statusLive.onSnapshot(cekLive,function(){});
-setInterval(function(){statusLive.get().then(cekLive).catch(function(){})},10000);
+$("saring").onclick = function (e) { var k = e.target.getAttribute("data-k"); if (k) { pilih = k; gambar(); } };
+news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
+  semua = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+  gambar();
+}, function () { $("utama").innerHTML = '<p class="kosong">Berita belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.</p>'; });
 
-document.getElementById("mc").addEventListener("submit",function(e){
+statusLive.onSnapshot(function (d) {
+  var x = d.exists ? d.data() : {}, on = x.aktif === true, k = $("kotakLive");
+  k.className = "siaran" + (on ? " on" : "");
+  k.querySelector(".st").textContent = on ? "Sedang on air" : "Siaran mati";
+  k.querySelector("h2").textContent = on && x.judul ? x.judul : "Live Komunitas";
+  k.querySelector("small").textContent = on ? "Ketuk untuk menonton." : "Belum ada siaran sekarang.";
+}, function () {});
+
+$("mc").addEventListener("submit", function (e) {
   e.preventDefault();
-  var v=Object.fromEntries(new FormData(e.target));
-  var t="🃏 SHADOW COVENANT – MEMBER CARD\n🖤 “From the shadows, we rise.” 🖤\n━━━━━━━━━━━━━━━━━━━━━━\n👤 Username Roblox\n➤ "+v.u+"\n🎮 Nama Panggilan\n➤ "+v.n+"\n📊 Status\n➤ "+v.s+"\n📍 Asal Kota\n➤ "+v.k+"\n🎂 Umur\n➤ "+v.a+"\n⚧️ Gender\n➤ "+v.g+"\n━━━━━━━━━━━━━━━━━━━━━━";
-  var b=e.target.querySelector("button");
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){
-    var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();
-  }).then(function(){b.textContent="Tersalin";setTimeout(function(){b.textContent="Salin kartu"},1800)});
+  var v = Object.fromEntries(new FormData(e.target));
+  var t = "🃏 SHADOW COVENANT – MEMBER CARD\n🖤 “From the shadows, we rise.” 🖤\n━━━━━━━━━━━━━━━━━━━━━━\n👤 Username Roblox\n➤ " + v.u + "\n🎮 Nama Panggilan\n➤ " + v.n + "\n📊 Status\n➤ " + v.s + "\n📍 Asal Kota\n➤ " + v.k + "\n🎂 Umur\n➤ " + v.a + "\n⚧️ Gender\n➤ " + v.g + "\n━━━━━━━━━━━━━━━━━━━━━━";
+  var b = e.target.querySelector("button");
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () {
+    var x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select(); document.execCommand("copy"); x.remove();
+  }).then(function () { b.textContent = "Tersalin"; setTimeout(function () { b.textContent = "Salin kartu"; }, 1800); });
 });
 </script>
 </body>

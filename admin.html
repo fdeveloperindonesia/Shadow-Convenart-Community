@@ -6,259 +6,167 @@
 <meta name="robots" content="noindex">
 <title>Admin | Shadow Covenant</title>
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
 <style>
-:root{--ink:#07050b;--edge:#2b1b4a;--vio:#8a4dff;--lav:#cdb4ff;--bone:#ddd6ea;--dim:#8f85a6}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ink);color:var(--bone);font:17px/1.6 Barlow,sans-serif}
-h1,h2,h3{font-family:Cinzel,serif;font-weight:800}
-:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
-.w{max-width:940px;margin:0 auto;padding:30px 22px 60px}
-.bar{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--edge);margin-bottom:22px}
-.bar img{height:38px}
-.bar a{margin-left:auto;color:var(--dim);font-size:15px}
-h2{font-size:24px;margin-bottom:16px}
-h3{font-size:16px;margin-bottom:12px;color:var(--lav)}
-form,.col{display:grid;gap:14px;margin-bottom:40px;max-width:680px}
-label{display:grid;gap:4px;font-size:15px;color:var(--dim)}
-label.ck{grid-template-columns:auto 1fr;align-items:center;gap:10px;color:var(--bone)}
-input,select,textarea{background:#0f0a18;border:1px solid var(--edge);color:#fff;font:17px Barlow,sans-serif;padding:10px 12px}
-input[type=range]{padding:0;accent-color:var(--vio)}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--vio)}
-input[type=color]{height:42px;padding:3px}
-textarea{min-height:110px;resize:vertical}
-button,.bt{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;padding:11px 26px;background:var(--vio);color:#fff;justify-self:start;text-decoration:none;display:inline-block;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-button:hover,.bt:hover{background:#a070ff}
-.g{background:none;color:var(--bone);box-shadow:inset 0 0 0 1px var(--edge);clip-path:none}
-.g:hover{background:#150d26}
-button:disabled{opacity:.4;cursor:default}
-.h{padding:4px 12px;font-size:14px;background:none;color:#ff7b93;box-shadow:inset 0 0 0 1px #ff7b9355;clip-path:none}
-.m{min-height:22px;font-size:15px;color:var(--lav)}
-.m.e{color:#ff7b93}
-.r{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
-.r div{flex:1}
-.r small{color:var(--dim)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin-bottom:26px}
-.tabs button{background:none;color:var(--dim);clip-path:none;padding:10px 20px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button:hover{color:#fff;background:none}
-.tabs button.on{color:#fff;border-bottom-color:var(--vio)}
-.tabs.sub button{font-size:15px;padding:8px 16px}
-#pv{max-width:880px;border:1px solid var(--edge);margin-bottom:14px}
-.act{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px 40px;margin-bottom:26px}
-.gr>div{display:grid;gap:14px;align-content:start}
-.v{color:var(--lav);font-weight:600}
-[hidden]{display:none!important}
+body{background:var(--alas)}
+main{max-width:980px;margin:0 auto;padding:22px 18px 50px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--tinta);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;color:var(--tinta);border:0;border-radius:4px 4px 0 0;white-space:nowrap}
+.tabs button.on{background:var(--tinta);color:#fff}
+.kotak{background:#fff;border:1px solid var(--garis);border-radius:6px;padding:20px;margin-bottom:20px;display:grid;gap:14px}
+.kotak h2{font-size:23px}
+.kotak h3{font-size:18px}
+.ket{font-size:14px;color:var(--abu)}
+.m{font-size:14px;color:var(--ungu);font-weight:600}
+.m.e{color:var(--merah)}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.r{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--garis)}
+.r>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.r small{color:var(--abu)}
+.r button{padding:5px 12px;font-size:13px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.gr>div{display:grid;gap:12px;align-content:start}
+label.ck{display:flex;gap:10px;align-items:center}
+.v{color:var(--ungu)}
+#pv{border:1px solid var(--garis)}
+#kam{width:100%;max-height:360px;background:#000}
+progress{width:100%}
 </style>
 </head>
 <body>
-<div class="w">
-  <div class="bar"><img src="logo.png" alt=""><h1 style="font-size:20px">Admin</h1><a href="index.html">Ke website</a></div>
-
-  <form id="lg">
-    <h2>Masuk</h2>
+<main>
+  <form id="lg" class="kotak" style="max-width:420px">
+    <h2>Masuk admin</h2>
     <label>Email<input type="email" id="em" required autocomplete="username"></label>
     <label>Password<input type="password" id="pw" required autocomplete="current-password"></label>
     <button>Masuk</button>
     <div class="m e" id="le" role="alert"></div>
   </form>
 
+  <div id="bukan" class="kotak" hidden>
+    <h2>Akun ini belum terdaftar sebagai admin</h2>
+    <p>Buka Firebase Console, Firestore, lalu buat dokumen di koleksi <b>admins</b> dengan ID dokumen ini:</p>
+    <input id="uid" readonly aria-label="UID akun">
+    <p class="ket">Setelah dibuat, muat ulang halaman ini.</p>
+    <div><button class="polos" data-keluar>Keluar</button></div>
+  </div>
+
   <div id="pn" hidden>
-    <nav class="tabs" id="t1"><button data-p="berita" class="on">Berita</button><button data-p="live">Live Komunitas</button></nav>
+    <nav class="tabs" id="tabs">
+      <button data-p="berita" class="on">Berita</button><button data-p="siaran">Siaran</button>
+      <button data-p="studio">Tampilan studio</button><button data-p="chat">Chat</button><button data-p="upload">Upload</button><button data-p="event">Event</button>
+    </nav>
 
     <section id="p-berita">
-      <form id="pf">
-        <h2>Tulis berita</h2>
+      <form id="pf" class="kotak">
+        <h2 id="pfJudul">Tulis berita</h2>
         <label>Kategori<select id="ct"><option>Pengumuman</option><option>Info Roblox</option><option>Event</option><option>Update game</option><option>Komunitas</option></select></label>
         <label>Judul<input id="ti" required maxlength="120"></label>
-        <label>Isi<textarea id="bo" maxlength="2000"></textarea></label>
-        <button>Terbitkan</button>
+        <label>Isi<textarea id="bo" maxlength="5000"></textarea></label>
+        <label>Foto atau video dari perangkat<input type="file" id="fl" accept="image/*,video/*"></label>
+        <progress id="pg" max="100" value="0" hidden></progress>
+        <label>Atau tempel link (YouTube, Twitch, mp4, gambar)<input type="url" id="mu" placeholder="https://"></label>
+        <div class="baris"><button class="merah" id="terbit">Terbitkan</button><button type="button" class="polos" id="batal" hidden>Batal ubah</button></div>
         <div class="m" id="pm" role="status"></div>
       </form>
-      <h2>Sudah terbit</h2>
-      <div id="ls" class="col"></div>
+      <div class="kotak"><h2>Sudah terbit</h2><div id="ls"></div></div>
     </section>
 
-    <section id="p-live" hidden>
-      <nav class="tabs sub" id="t2"><button data-p="pv" class="on">1. Preview siaran</button><button data-p="st">2. Pengaturan</button></nav>
+    <section id="p-siaran" hidden>
+      <div class="kotak">
+        <h2 id="sl">Memeriksa status siaran…</h2>
+        <label>Judul siaran<input id="sj" maxlength="80" placeholder="contoh: Mabar akhir pekan"></label>
+        <label>Sumber siaran<select id="md">
+          <option value="studio">Studio berita otomatis (narator membacakan berita)</option>
+          <option value="video">Putar video yang diupload</option>
+          <option value="link">Live YouTube atau Twitch</option>
+          <option value="kamera">Kamera atau layar perangkat ini</option>
+        </select></label>
 
-      <div id="p-pv">
-        <div class="act">
-          <span class="m" id="sl" style="min-height:0">Memeriksa status siaran...</span>
-          <button id="go">Mulai siaran</button>
-          <button class="g" id="end">Akhiri siaran</button>
+        <div id="m-video" hidden>
+          <label>Upload video<input type="file" id="sf" accept="video/*"></label>
+          <progress id="sg" max="100" value="0" hidden></progress>
+          <label>Atau link video mp4<input type="url" id="su" placeholder="https://"></label>
+          <p class="ket">Video diputar berulang, dan semua penonton melihat bagian yang sama.</p>
         </div>
-        <div id="pv"></div>
-        <div class="act">
-          <button class="g" id="rp">Putar ulang</button>
-          <button class="g" id="au">Nyalakan suara preview</button>
-          <a class="bt" href="live.html" target="_blank" rel="noopener">Buka halaman siaran</a>
+        <div id="m-link" hidden>
+          <label>Link live<input type="url" id="sk" placeholder="https://youtube.com/live/..."></label>
+          <p class="ket">Paling cocok untuk penonton banyak. Mulai live di YouTube atau Twitch dulu, lalu tempel linknya.</p>
         </div>
-        <p class="m">Preview mengikuti isian di tab Pengaturan. Siaran publik baru berubah setelah kamu klik Simpan.</p>
+        <div id="m-kamera" hidden>
+          <div class="baris"><button type="button" class="polos" id="kk">Pakai kamera</button><button type="button" class="polos" id="ky">Bagikan layar</button></div>
+          <video id="kam" autoplay muted playsinline hidden></video>
+          <p class="ket">Untuk penonton sedikit (maksimal 8 orang). Halaman ini harus tetap terbuka selama siaran. Bagikan layar hanya tersedia di laptop atau PC.</p>
+          <p class="m" id="kn"></p>
+        </div>
+
+        <div class="baris"><button class="merah" id="go">Mulai siaran</button><button class="polos" id="end">Akhiri siaran</button><a class="tombol polos" href="live.html" target="_blank" rel="noopener">Buka halaman live</a></div>
+        <div class="m" id="sm2" role="status"></div>
       </div>
+      <div class="kotak">
+        <h3>Breaking news di layar</h3>
+        <label>Teks (tampil di mode video, link, dan kamera)<input id="br" maxlength="140"></label>
+        <div class="baris"><button id="brOn">Tayangkan</button><button class="polos" id="brOff">Turunkan</button></div>
+      </div>
+    </section>
 
-      <div id="p-st" hidden>
+    <section id="p-studio" hidden>
+      <div class="kotak">
+        <div id="pv"></div>
+        <div class="baris"><button class="polos" id="rp">Putar ulang</button><button class="polos" id="au">Nyalakan suara preview</button></div>
         <div class="gr" id="fm"></div>
-        <div class="act">
-          <button id="sm">Simpan dan terapkan</button>
-          <button class="g" id="rs">Kembalikan bawaan</button>
-        </div>
+        <div class="baris"><button id="sm">Simpan dan terapkan</button><button class="polos" id="rs">Kembalikan bawaan</button></div>
         <div class="m" id="st" role="status"></div>
       </div>
     </section>
 
-    <p style="margin-top:30px"><button class="g" id="ko">Keluar</button></p>
+    <section id="p-chat" hidden>
+      <div class="kotak"><h2>Channel</h2><div id="chs"></div>
+        <form id="cf" class="baris"><input id="cn" required maxlength="24" placeholder="nama channel baru" style="width:auto;flex:1"><input id="co" maxlength="80" placeholder="topik" style="width:auto;flex:2"><button>Tambah channel</button></form>
+        <p class="ket">Mute, kick, dan ban dilakukan langsung di <a href="chat.html">halaman chat</a>: klik nama orangnya.</p>
+      </div>
+      <div class="kotak"><h2>Sanksi aktif</h2><div id="sk2"></div></div>
+      <div class="kotak"><h2>Moderator</h2><div id="mds"></div></div>
+    </section>
+
+    <section id="p-upload" hidden>
+      <form id="uf" class="kotak">
+        <h2>Tempat simpan foto dan video</h2>
+        <p class="ket">Upload memakai Cloudinary (ada paket gratis). Isi sekali saja, lihat langkahnya di PANDUAN.md.</p>
+        <label>Cloud name<input id="cl" maxlength="80"></label>
+        <label>Upload preset (unsigned)<input id="up" maxlength="80"></label>
+        <button>Simpan</button>
+        <div class="m" id="um" role="status"></div>
+      </form>
+    </section>
+
+    <section id="p-event" hidden>
+      <form id="ef" class="kotak">
+        <h2>Event tahun baru</h2>
+        <label class="ck"><input type="checkbox" id="ea"> Tampilkan di website</label>
+        <label>Judul<input id="ej" required maxlength="60"></label>
+        <label>Waktu pergantian tahun (jam di perangkat ini)<input type="datetime-local" id="ew" required></label>
+        <label>Keterangan<textarea id="ei" maxlength="600"></textarea></label>
+        <label>Jadwal acara, satu baris satu kegiatan<textarea id="ed" maxlength="800" placeholder="20.00 Mabar bareng"></textarea></label>
+        <button>Simpan event</button>
+        <div class="m" id="em2" role="status"></div>
+      </form>
+    </section>
+
+    <p><button class="polos" data-keluar>Keluar</button></p>
   </div>
-</div>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="sc-data.js"></script>
-<script src="siaran.js"></script>
-<script>
-var $ = function (i) { return document.getElementById(i); };
-var unsub = null, pv = Siaran.mount($("pv")), dirty = false;
-
-/* tab */
-function tabs(nav) {
-  nav.onclick = function (e) {
-    var p = e.target.getAttribute("data-p");
-    if (!p) return;
-    [].forEach.call(nav.children, function (b) {
-      var on = b === e.target;
-      b.classList.toggle("on", on);
-      $("p-" + b.getAttribute("data-p")).hidden = !on;
-    });
-  };
-}
-tabs($("t1")); tabs($("t2"));
-
-/* form pengaturan */
-var FORM = [
-  ["Intro", [
-    ["intro", "Tampilkan intro di awal siaran", "check"],
-    ["introJudul", "Judul intro", "text"],
-    ["introSub", "Teks di bawah judul", "text"],
-    ["introDetik", "Lama intro (detik)", "range", 2, 15, 1]]],
-  ["Teks", [
-    ["label", "Label siaran", "text"],
-    ["ukuranJudul", "Ukuran judul berita (%)", "range", 70, 140, 5],
-    ["ukuranIsi", "Ukuran isi berita (%)", "range", 70, 140, 5],
-    ["aksen", "Warna aksen", "color"],
-    ["ticker", "Teks berjalan (kosongkan agar otomatis dari judul berita)", "area"],
-    ["tickerKec", "Kecepatan teks berjalan", "range", 1, 10, 1]]],
-  ["Narator", [
-    ["suara", "Aktifkan suara narator (membaca berita)", "check"],
-    ["suaraKec", "Kecepatan bicara (%)", "range", 70, 140, 5],
-    ["sapaan", "Kalimat pembuka narator", "text"]]],
-  ["Animasi", [
-    ["anim", "Gaya tampil berita", "select", [["geser", "Geser dari kiri"], ["naik", "Naik dari bawah"], ["pudar", "Pudar"], ["zoom", "Zoom"]]]]],
-  ["Jeda", [
-    ["tampil", "Lama tiap berita tampil (detik)", "range", 3, 60, 1],
-    ["jeda", "Jeda antar berita (detik)", "range", 0, 10, 1],
-    ["jumlah", "Jumlah berita yang ditayangkan", "range", 1, 30, 1]]]
-];
-var KEYS = Object.keys(Siaran.DEF);
-
-$("fm").innerHTML = FORM.map(function (g) {
-  return "<div><h3>" + g[0] + "</h3>" + g[1].map(function (f) {
-    var k = f[0], id = "s_" + k, h;
-    if (f[2] === "check") return '<label class="ck"><input type="checkbox" id="' + id + '">' + f[1] + "</label>";
-    if (f[2] === "range") h = '<input type="range" id="' + id + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '">';
-    else if (f[2] === "area") h = '<textarea id="' + id + '" maxlength="600"></textarea>';
-    else if (f[2] === "select") h = '<select id="' + id + '">' + f[3].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
-    else h = '<input type="' + f[2] + '" id="' + id + '" maxlength="80">';
-    return "<label>" + f[1] + (f[2] === "range" ? ' <span class="v" id="v_' + k + '"></span>' : "") + h + "</label>";
-  }).join("") + "</div>";
-}).join("");
-
-function baca() {
-  var o = {};
-  KEYS.forEach(function (k) {
-    var e = $("s_" + k);
-    o[k] = e.type === "checkbox" ? e.checked : (e.type === "range" ? Number(e.value) : e.value);
-  });
-  return o;
-}
-function isi(o) {
-  KEYS.forEach(function (k) {
-    var e = $("s_" + k), v = o[k] != null ? o[k] : Siaran.DEF[k];
-    if (e.type === "checkbox") e.checked = !!v; else e.value = v;
-    var s = $("v_" + k); if (s) s.textContent = v;
-  });
-}
-isi({});
-pv.set(baca());
-
-$("fm").addEventListener("input", function () {
-  dirty = true;
-  var o = baca();
-  KEYS.forEach(function (k) { var s = $("v_" + k); if (s) s.textContent = o[k]; });
-  $("st").className = "m"; $("st").textContent = "Belum disimpan.";
-  pv.set(o);
-});
-
-$("sm").onclick = function () {
-  var m = $("st"); m.className = "m";
-  pengaturan.set(baca()).then(function () { dirty = false; m.textContent = "Tersimpan. Siaran publik sudah memakai pengaturan ini."; })
-  .catch(function () { m.className = "m e"; m.textContent = "Gagal menyimpan. Cek aturan Firestore untuk koleksi settings."; });
-};
-$("rs").onclick = function () { isi({}); dirty = true; pv.set(baca()); $("st").className = "m"; $("st").textContent = "Pengaturan bawaan dipakai. Klik Simpan untuk menerapkan."; };
-statusLive.onSnapshot(function (d) {
-  var on = d.exists && d.data().aktif === true;
-  $("sl").textContent = on ? "Siaran sedang LIVE di halaman publik." : "Siaran belum dimulai. Halaman publik menampilkan belum dimulai.";
-  $("go").disabled = on; $("end").disabled = !on;
-}, function () {});
-function setLive(v) {
-  statusLive.set(v ? { aktif: true, ts: Date.now(), mulai: firebase.firestore.FieldValue.serverTimestamp() } : { aktif: false, ts: Date.now() }).catch(function () { $("sl").textContent = "Gagal mengubah status. Cek login dan aturan Firestore."; });
-}
-$("go").onclick = function () { setLive(true); };
-$("end").onclick = function () { if (confirm("Akhiri siaran sekarang?")) setLive(false); };
-var aud = false;
-$("au").onclick = function () {
-  aud = !aud; pv.suara(aud);
-  this.textContent = aud ? "Matikan suara preview" : "Nyalakan suara preview";
-};
-$("rp").onclick = function () { pv.restart(); };
-
-/* login */
-auth.onAuthStateChanged(function (u) {
-  $("lg").hidden = !!u; $("pn").hidden = !u;
-  if (unsub) { unsub(); unsub = null; }
-  if (u) {
-    unsub = news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
-      var arr = s.docs.map(function (d) { return d.data(); });
-      pv.news(arr);
-      $("ls").innerHTML = s.empty ? "<small>Belum ada berita.</small>" : s.docs.map(function (d) {
-        var n = d.data();
-        return '<div class="r"><div><b>' + esc(n.title) + "</b><br><small>" + esc(n.cat) + " · " + waktu(n.ts) + '</small></div><button class="h" data-id="' + d.id + '">Hapus</button></div>';
-      }).join("");
-    });
-    pengaturan.get().then(function (d) {
-      if (!dirty) { isi(d.exists ? d.data() : {}); pv.set(baca()); }
-    }).catch(function () {});
-  }
-});
-
-$("lg").onsubmit = function (e) {
-  e.preventDefault(); $("le").textContent = "";
-  auth.signInWithEmailAndPassword($("em").value, $("pw").value).then(function () { $("pw").value = ""; })
-  .catch(function () { $("le").textContent = "Email atau password salah."; });
-};
-$("ko").onclick = function () { auth.signOut(); };
-
-$("pf").onsubmit = function (e) {
-  e.preventDefault(); var m = $("pm"); m.className = "m";
-  news.add({ cat: $("ct").value, title: $("ti").value.trim(), body: $("bo").value.trim(), ts: Date.now() })
-  .then(function () { $("ti").value = ""; $("bo").value = ""; m.textContent = "Berita terbit."; })
-  .catch(function () { m.className = "m e"; m.textContent = "Gagal menerbitkan. Cek aturan Firestore dan status login."; });
-};
-
-$("ls").onclick = function (e) {
-  var id = e.target.getAttribute("data-id");
-  if (id && confirm("Hapus berita ini?")) news.doc(id).delete();
-};
-</script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script src="js/event.js"></script>
+<script src="js/siaran.js"></script>
+<script src="js/rtc.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

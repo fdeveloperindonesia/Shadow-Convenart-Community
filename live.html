@@ -5,96 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Komunitas | Shadow Covenant</title>
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chat.css">
 <style>
-*{box-sizing:border-box;margin:0}
-body{background:#000;color:#ddd6ea;font:16px Barlow,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
-[hidden]{display:none!important}
-.b{display:flex;gap:18px;align-items:center;padding:10px 18px;border-bottom:1px solid #2b1b4a;font-size:15px}
-.b img{height:28px}
-.b a,.b button{color:#8f85a6;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
-.b a:hover,.b button:hover{color:#cdb4ff}
-.b .sp{flex:1}
-#w{display:grid;place-items:center;background:#000;padding:14px}
-.st{position:relative;width:min(100%,calc((100vh - 90px)*16/9))}
-#w:fullscreen{padding:0}
-#w:fullscreen .st{width:min(100vw,calc(100vh*16/9))}
-#snd{position:absolute;top:10px;right:10px;z-index:10;background:#8a4dff;color:#fff;border:0;padding:9px 16px;font:600 15px Barlow,sans-serif;cursor:pointer}
-#snd:hover{background:#a070ff}
-#off{container-type:inline-size;width:min(100%,calc((100vh - 90px)*16/9));aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:1.4cqw;text-align:center;padding:0 6cqw;background:radial-gradient(50cqw 40cqw at 50% 40%,#2a0f5e 0,transparent 70%),#07050b;border:1px solid #2b1b4a}
-#off img{width:12cqw;opacity:.85}
-#off h2{font:800 4cqw Cinzel,serif;letter-spacing:.05em;color:#fff}
-#off p{font-size:1.9cqw;color:#8f85a6;max-width:60cqw}
-:focus-visible{outline:2px solid #cdb4ff;outline-offset:3px}
+body{background:#0d0d10;color:#eee}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:start;max-width:1500px;margin:0 auto}
+#layar{background:#000;position:relative}
+.bingkai{position:relative;aspect-ratio:16/9;background:#000;container-type:inline-size;overflow:hidden}
+.bingkai>video,.bingkai>iframe{width:100%;height:100%;border:0;display:block;object-fit:contain}
+.bug{position:absolute;left:2cqw;top:2cqw;display:flex;font-weight:800;font-size:max(11px,1.8cqw);pointer-events:none}
+.bug b{background:var(--merah);padding:2px 8px}
+.bug span{background:#000c;padding:2px 8px}
+.sela{position:absolute;left:2cqw;right:2cqw;bottom:8cqw;pointer-events:none}
+.sela b{display:inline-block;background:var(--merah);padding:2px 10px;font-size:max(11px,1.6cqw)}
+.sela p{background:#fff;color:#111;font-weight:800;font-stretch:78%;font-size:max(15px,3.4cqw);line-height:1.15;padding:.3em .6em}
+.jalan{display:flex;background:#000;height:34px;border-top:1px solid #26262b}
+.jalan time{background:#fff;color:#000;font-weight:800;padding:0 12px;display:grid;place-items:center}
+.jalan div{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.jalan span{display:inline-block;padding-left:100%;animation:jln 40s linear infinite}
+@keyframes jln{to{transform:translateX(-100%)}}
+.mati{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:16px;background:#141418}
+.mati img{width:clamp(60px,14cqw,130px)}
+.mati h2{font-size:clamp(20px,4cqw,38px)}
+.mati p{color:#a5a5ad;max-width:46ch;font-size:14px}
+.info{padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.info h1{font-size:clamp(22px,3vw,32px);flex:1 1 260px}
+.info p{flex-basis:100%;color:#a5a5ad;font-size:14px}
+.obrolan{height:calc(100vh - 110px);position:sticky;top:0;border-left:1px solid #26262b}
+#layar:fullscreen{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.obrolan{height:70vh;position:static;border-left:0;border-top:1px solid #26262b}}
 </style>
 </head>
 <body>
-<div class="b"><img src="logo.png" alt=""><b>Live Komunitas</b><span class="sp"></span><a href="index.html">Kembali</a><button id="fs">Layar penuh</button></div>
-<div id="w">
-  <div class="st"><div id="s" hidden></div><button id="snd" hidden>Aktifkan suara narator</button></div>
-  <div id="off">
-    <img src="logo.png" alt="">
-    <h2>Live stream belum dimulai</h2>
-    <p>Siaran akan tampil di sini saat admin memulai. Halaman ini otomatis berganti, tidak perlu refresh.</p>
+<main class="studio">
+  <div>
+    <div id="layar">
+      <div class="bingkai" id="bingkai">
+        <div class="mati"><img src="logo.png" alt=""><h2>Siaran belum dimulai</h2><p>Halaman ini berganti sendiri saat admin mulai siaran. Sambil menunggu, ngobrol saja di live chat.</p></div>
+      </div>
+      <div class="jalan" id="jalan" hidden><time id="jam"></time><div><span id="teks"></span></div></div>
+    </div>
+    <div class="info">
+      <h1 id="judul">Live Komunitas</h1>
+      <button id="snd" class="merah" hidden>Nyalakan suara</button>
+      <button id="fs" class="polos">Layar penuh</button>
+      <p id="ket" role="status"></p>
+    </div>
   </div>
-</div>
+  <aside class="obrolan" id="chat"></aside>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="sc-data.js"></script>
-<script src="siaran.js"></script>
-<script>
-var sv = null, curM = null, audioOn = false, lastNews = null, lastSet = null;
-var box = document.getElementById("s"), off = document.getElementById("off"), snd = document.getElementById("snd");
-
-function suaraTersedia() {
-  var on = lastSet ? lastSet.suara : Siaran.DEF.suara;
-  return on !== false && !!window.speechSynthesis;
-}
-function tombol() { snd.hidden = !sv || !suaraTersedia(); }
-
-news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
-  lastNews = s.docs.map(function (d) { return d.data(); });
-  if (sv) sv.news(lastNews);
-}, function () {});
-
-pengaturan.onSnapshot(function (d) {
-  lastSet = d.exists ? d.data() : {};
-  if (sv) sv.set(lastSet);
-  tombol();
-}, function () { lastSet = {}; if (sv) sv.set({}); tombol(); });
-
-/* status siaran: realtime, plus cek ulang tiap 10 detik sebagai cadangan */
-function terapkan(d) {
-  var x = d.exists ? d.data({ serverTimestamps: "estimate" }) : {};
-  var on = x.aktif === true;
-  var m = x.mulai && x.mulai.toMillis ? x.mulai.toMillis() : (x.ts || 1);
-  off.hidden = on;
-  box.hidden = !on;
-  if (on && (!sv || m !== curM)) {
-    if (sv) sv.destroy();
-    curM = m;
-    sv = Siaran.mount(box, { mulai: m });
-    if (lastSet) sv.set(lastSet);
-    if (lastNews) sv.news(lastNews);
-    if (audioOn) sv.suara(true);
-  }
-  if (!on && sv) { sv.destroy(); sv = null; curM = null; }
-  tombol();
-}
-statusLive.onSnapshot(terapkan, function () { off.hidden = false; box.hidden = true; });
-setInterval(function () { statusLive.get().then(terapkan).catch(function () {}); }, 10000);
-
-snd.onclick = function () {
-  audioOn = !audioOn;
-  if (sv) sv.suara(audioOn);
-  snd.textContent = audioOn ? "Matikan suara narator" : "Aktifkan suara narator";
-};
-document.getElementById("fs").onclick = function () {
-  var w = document.getElementById("w");
-  if (document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen();
-};
-</script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script src="js/siaran.js"></script>
+<script src="js/rtc.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/live.js"></script>
 </body>
 </html>

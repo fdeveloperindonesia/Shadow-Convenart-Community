@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berita | Shadow Covenant</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+main{max-width:780px;margin:0 auto;padding:30px 20px}
+h1{font-size:clamp(32px,6vw,54px);margin:8px 0 12px}
+.meta{font-size:14px;color:var(--abu);border-bottom:1px solid var(--garis);padding-bottom:14px;margin-bottom:20px}
+.kat{color:var(--ungu);font-weight:800}
+.media{margin-bottom:22px;background:#000}
+.media img,.media video{display:block;width:100%;max-height:70vh;object-fit:contain}
+.media iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.isi{font:20px/1.7 var(--baca);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:28px}
+</style>
+</head>
+<body>
+<main id="m"><p>Memuat…</p></main>
+<footer><div class="w">Shadow Covenant. Be part of the covenant, not the chaos.</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script>
+kepala("beranda");
+var id = new URLSearchParams(location.search).get("id") || "";
+function gagal() { $("m").innerHTML = '<h1>Berita tidak ditemukan</h1><p class="isi">Mungkin sudah dihapus admin.</p><a class="tombol" href="index.html">Ke beranda</a>'; }
+function media(m) {
+  if (!m || !urlAman(m.url)) return "";
+  if (m.type === "image") return '<div class="media"><img src="' + esc(m.url) + '" alt=""></div>';
+  if (m.type === "video") return '<div class="media"><video src="' + esc(m.url) + '" poster="' + esc(posterVideo(m.url)) + '" controls playsinline preload="metadata"></video></div>';
+  var s = srcTanam(m.url);
+  return s ? '<div class="media"><iframe src="' + esc(s) + '" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video berita"></iframe></div>' : "";
+}
+if (!id || id.indexOf("/") >= 0) gagal();
+else news.doc(id).get().then(function (d) {
+  if (!d.exists) return gagal();
+  var n = d.data();
+  document.title = n.title + " | Shadow Covenant";
+  $("m").innerHTML = '<span class="kat">' + esc(n.cat) + "</span><h1>" + esc(n.title) + '</h1><p class="meta">Redaksi Shadow Covenant, ' + waktu(n.ts) + "</p>" +
+    media(n.media) + '<div class="isi">' + esc(n.body) + '</div><button id="bagi" class="polos">Salin link berita</button> <a class="tombol" href="index.html#berita">Berita lain</a>';
+  $("bagi").onclick = function () { var b = this; navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Link tersalin"; }); };
+}).catch(gagal);
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function masuk() { return request.auth != null; }
+    /* Admin = UID yang kamu daftarkan sendiri di koleksi "admins" lewat Firebase Console */
+    function admin() { return masuk() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function staf() { return admin() || (masuk() && exists(/databases/$(database)/documents/mods/$(request.auth.uid))); }
+    function sanksiSaya() { return /databases/$(database)/documents/sanksi/$(request.auth.uid); }
+    /* diban permanen atau sedang di-kick */
+    function diblokir() {
+      return exists(sanksiSaya())
+        && (get(sanksiSaya()).data.get('banned', false) == true
+            || get(sanksiSaya()).data.get('kickSampai', timestamp.value(0)) > request.time);
+    }
+    function dimute() {
+      return exists(sanksiSaya())
+        && get(sanksiSaya()).data.get('muteSampai', timestamp.value(0)) > request.time;
+    }
+
+    match /news/{id} { allow read: if true; allow write: if admin(); }
+    match /settings/{id} { allow read: if true; allow write: if admin(); }
+    match /privat/{id} { allow read, write: if admin(); }
+
+    match /admins/{uid} { allow read: if masuk(); allow write: if false; }
+    match /mods/{uid} { allow read: if masuk(); allow write: if admin(); }
+
+    match /users/{uid} {
+      function nickSah() {
+        return request.resource.data.nick is string
+          && request.resource.data.nick.size() >= 2 && request.resource.data.nick.size() <= 20;
+      }
+      allow read: if masuk();
+      allow create: if masuk() && request.auth.uid == uid && nickSah()
+        && request.resource.data.keys().hasOnly(['nick', 'dibuat', 'lastSeen'])
+        && request.resource.data.lastSeen == request.time;
+      allow update: if masuk() && request.auth.uid == uid && nickSah()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nick', 'lastSeen', 'lastMsg', 'lastId'])
+        && request.resource.data.lastSeen == request.time
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastMsg'])
+            || request.resource.data.lastMsg == request.time);
+      allow delete: if admin();
+    }
+
+    match /sanksi/{uid} {
+      /* admin tidak bisa dikenai sanksi; moderator hanya bisa dikenai sanksi oleh admin */
+      function targetBoleh() {
+        return !exists(/databases/$(database)/documents/admins/$(uid))
+          && (admin() || !exists(/databases/$(database)/documents/mods/$(uid)));
+      }
+      allow read: if masuk() && (request.auth.uid == uid || staf());
+      allow create: if staf() && targetBoleh()
+        && (admin() || request.resource.data.keys().hasOnly(['nick', 'muteSampai', 'kickSampai', 'oleh']));
+      allow update: if staf() && targetBoleh()
+        && (admin() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nick', 'muteSampai', 'kickSampai', 'oleh']));
+      allow delete: if admin();
+    }
+
+    match /channels/{ch} {
+      allow read: if masuk();
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (staf() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kunci', 'lambat', 'pin']));
+
+      match /pesan/{id} {
+        function chRef() { return /databases/$(database)/documents/channels/$(ch); }
+        function userRef() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+        function channelTerbuka() {
+          return exists(chRef())
+            ? (staf() || get(chRef()).data.get('kunci', false) != true)
+            : ch in ['umum', 'live', 'mabar', 'info-roblox', 'tahun-baru'];
+        }
+        /* jeda minimal 1 detik, atau sesuai mode lambat channel */
+        function jedaCukup() {
+          let lambat = exists(chRef()) ? get(chRef()).data.get('lambat', 0) : 0;
+          let detik = staf() || lambat < 1 ? 1 : lambat;
+          let u = get(userRef()).data;
+          return !('lastMsg' in u) || request.time > u.lastMsg + duration.value(detik, 's');
+        }
+        function balasSah() {
+          let b = request.resource.data.balas;
+          return b == null || (b.keys().hasOnly(['nick', 'text']) && b.nick is string && b.nick.size() <= 20
+            && b.text is string && b.text.size() <= 120);
+        }
+
+        allow read: if masuk() && !diblokir();
+        allow create: if masuk() && !diblokir() && !dimute()
+          && request.resource.data.keys().hasOnly(['uid', 'nick', 'text', 'ts', 'balas'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.ts == request.time
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.nick == get(userRef()).data.nick
+          && balasSah()
+          && channelTerbuka()
+          && jedaCukup()
+          && getAfter(userRef()).data.lastMsg == request.time
+          && getAfter(userRef()).data.lastId == id;
+        allow delete: if staf() || (masuk() && resource.data.uid == request.auth.uid);
+        allow update: if false;
+      }
+    }
+
+    /* salaman WebRTC: tiap penonton hanya bisa menyentuh datanya sendiri */
+    match /rtc/{uid} {
+      allow read, write: if masuk() && (request.auth.uid == uid || admin());
+      match /{sisi}/{id} {
+        allow read, write: if masuk() && (request.auth.uid == uid || admin());
+      }
+    }
+  }
+}

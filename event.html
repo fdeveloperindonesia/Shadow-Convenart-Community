@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahun Baru | Shadow Covenant</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/event.css">
+<style>
+body{background:#08081a;color:#fff}
+#api{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.pesta{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;padding-top:40px;align-items:start}
+h1{font-size:clamp(38px,7vw,78px);font-stretch:118%;line-height:1}
+#isi{margin:14px 0 30px;max-width:52ch;color:#c9c9dc;font-size:18px;white-space:pre-wrap}
+#jadwal{list-style:none;margin:34px 0 0}
+#jadwal li{padding:12px 0;border-top:1px solid #2b2b45;font-size:18px}
+.tombolan{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.pesta aside{height:600px;max-height:80vh;border:1px solid #2b2b45}
+@media(max-width:880px){.pesta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="api" aria-hidden="true"></canvas>
+<main class="w pesta">
+  <div>
+    <h1 id="judul">Tahun Baru</h1>
+    <p id="isi"></p>
+    <div class="hitung" id="hitung" role="timer"></div>
+    <ul id="jadwal"></ul>
+    <div class="tombolan"><button class="merah" id="nyala">Nyalakan kembang api</button><a class="tombol polos" href="live.html">Tonton live</a></div>
+  </div>
+  <aside id="chat"></aside>
+</main>
+<footer><div class="w">Shadow Covenant. Be part of the covenant, not the chaos.</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sc.js"></script>
+<script src="js/event.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/kembangapi.js"></script>
+<script>
+kepala("event");
+Chat.mount($("chat"), { channel: "tahun-baru", judul: "Ucapan tahun baru" });
+var berhenti = null;
+Acara.dengar(function (e) {
+  var on = Acara.tayang(e);
+  if (berhenti) berhenti();
+  $("judul").textContent = on ? e.judul : "Belum ada event";
+  $("isi").textContent = on ? e.isi : "Event berikutnya akan diumumkan admin.";
+  $("hitung").hidden = !on;
+  if (on) berhenti = Acara.hitung($("hitung"), e.waktu, function () { KembangApi.nyala(60000); });
+  /* satu baris jadwal per kegiatan */
+  $("jadwal").innerHTML = on ? String(e.jadwal).split("\n").filter(function (b) { return b.trim(); })
+    .map(function (b) { return "<li>" + esc(b.trim()) + "</li>"; }).join("") : "";
+});
+$("nyala").onclick = function () { KembangApi.nyala(8000); };
+</script>
+</body>
+</html>
