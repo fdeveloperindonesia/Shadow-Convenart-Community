@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Covenant</title>
+<meta name="description" content="Komunitas Roblox Shadow Covenant. Dari bayangan, kami bangkit.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07050b;--ink2:#0f0a18;--edge:#2b1b4a;--vio:#8a4dff;--lav:#cdb4ff;--bone:#ddd6ea;--dim:#8f85a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:17px/1.6 Barlow,sans-serif}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:800;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.w{max-width:1000px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--edge)}
+.top .w{display:flex;gap:26px;align-items:center;height:54px;font-size:15px}
+.top img{height:30px}
+.top a{text-decoration:none;color:var(--dim)}
+.top a:hover{color:var(--lav)}
+.top .sp{flex:1}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--edge)}
+.hero::before{content:"";position:absolute;right:-120px;top:-80px;width:620px;height:620px;background:radial-gradient(circle,#5b21c6 0,#2a0f5e66 38%,transparent 68%);filter:blur(20px)}
+.hero .w{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:70px}
+.hero h1{font-size:clamp(40px,8vw,84px);letter-spacing:.02em}
+.hero q{display:block;margin:22px 0 30px;color:var(--lav);font-size:19px;quotes:none;max-width:420px}
+.hero img{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 0 40px #7a3df0)}
+.go{display:inline-block;padding:12px 26px;background:var(--vio);color:#fff;text-decoration:none;font-weight:600;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.go:hover{background:#a070ff}
+.go.alt{background:none;box-shadow:inset 0 0 0 1px var(--vio);margin-left:6px}
+section{padding:64px 0;border-bottom:1px solid var(--edge)}
+h2{font-size:32px;margin-bottom:28px}
+.about{max-width:600px;font-size:19px}
+.strip{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--dim);margin:-14px 0 26px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff3b5c;animation:k 1.4s infinite}
+@keyframes k{50%{opacity:.25}}
+.tl{list-style:none;border-left:2px solid var(--edge);margin-left:6px}
+.tl li{position:relative;padding:0 0 30px 28px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;background:var(--vio);transform:rotate(45deg)}
+.tl time{font-size:13px;color:var(--dim)}
+.tl h3{font-size:21px;margin:2px 0 6px}
+.tl p{max-width:640px;white-space:pre-wrap}
+.tl .k{color:var(--vio);font-weight:600;font-size:13px;margin-left:8px}
+.kosong{color:var(--dim)}
+.aturan{list-style:none;columns:2;column-gap:56px;counter-reset:n}
+.aturan li{counter-increment:n;break-inside:avoid;padding:0 0 24px 52px;position:relative}
+.aturan li::before{content:counter(n);position:absolute;left:0;top:-4px;font:800 34px Cinzel,serif;color:var(--edge)}
+.aturan b{display:block;font-weight:600;color:#fff}
+.aturan span{color:var(--dim);font-size:16px}
+.adm{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--edge)}
+.adm div{padding:34px 30px}
+.adm div+div{border-left:1px solid var(--edge)}
+.adm h3{font-size:30px}
+.adm small{color:var(--dim)}
+.mc{max-width:520px;background:linear-gradient(160deg,#1a0f33,#0b0714);border:1px solid var(--vio);padding:26px 28px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.mc h3{font-size:19px}
+.mc em{display:block;color:var(--lav);font-size:15px;margin:2px 0 18px}
+.mc label{display:grid;grid-template-columns:130px 1fr;align-items:center;border-top:1px dashed var(--edge);padding:8px 0;font-size:15px;color:var(--dim)}
+.mc input,.mc select{background:none;border:0;color:#fff;font:17px Barlow,sans-serif;padding:4px 0;width:100%}
+.mc option{background:#0f0a18}
+.mc input::placeholder{color:#4b4263}
+.salin{margin-top:18px;border:0;cursor:pointer;font:600 16px Barlow,sans-serif}
+.cat{margin-top:12px;color:var(--dim);font-size:15px;max-width:520px}
+footer{padding:30px 0;color:var(--dim);font-size:14px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero img{order:-1;max-width:230px;justify-self:start}.aturan{columns:1}.adm{grid-template-columns:1fr}.adm div+div{border-left:0;border-top:1px solid var(--edge)}.top .h{display:none}.mc label{grid-template-columns:100px 1fr}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+  <img src="logo.png" alt="SC"><span class="sp"></span>
+  <a href="#berita">Berita</a><a href="#aturan" class="h">Peraturan</a><a href="#admin" class="h">Admin</a><a href="#kartu">Member card</a>
+</div></div>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Shadow<br>Covenant</h1>
+    <q>From the shadows, we rise. United in darkness, stronger together.</q>
+    <a class="go" href="#kartu">Gabung</a><a class="go alt" href="#berita">Berita terbaru</a>
+  </div>
+  <img src="logo.png" alt="Logo Shadow Covenant">
+</div></header>
+
+<section><div class="w">
+  <p class="about">Tempat berkumpulnya para member Shadow Covenant untuk ngobrol, berbagi info, main bareng di Roblox, dan mempererat persaudaraan. Kami menjaga ruang ini tetap aman, solid, dan saling menghargai.</p>
+</div></section>
+
+<section id="berita"><div class="w">
+  <h2>Berita komunitas</h2>
+  <div class="strip"><i class="dot"></i>Live. Berita baru muncul sendiri tanpa refresh.</div>
+  <ul class="tl" id="tl"><li class="kosong">Memuat…</li></ul>
+</div></section>
+
+<section id="aturan"><div class="w">
+  <h2>Peraturan group</h2>
+  <ol class="aturan" id="ar"></ol>
+</div></section>
+
+<section id="admin"><div class="w">
+  <h2>Admin</h2>
+  <div class="adm">
+    <div><h3>Daniel Caesar</h3><small>Admin</small></div>
+    <div><h3>Unknown</h3><small>Admin</small></div>
+  </div>
+  <p class="cat" style="margin-top:16px">Keputusan admin dan leader bersifat final, demi kebaikan bersama.</p>
+</div></section>
+
+<section id="kartu"><div class="w">
+  <h2>Perkenalan</h2>
+  <form class="mc" id="mc" autocomplete="off">
+    <h3>Shadow Covenant – Member Card</h3>
+    <em>“From the shadows, we rise.”</em>
+    <label>Username Roblox<input name="u" required></label>
+    <label>Nama panggilan<input name="n" required></label>
+    <label>Status<select name="s"><option>Pelajar</option><option>Pekerja</option><option>Mahasiswa</option><option>Lainnya</option></select></label>
+    <label>Asal kota<input name="k" required></label>
+    <label>Umur<input name="a" type="number" min="5" max="99" required></label>
+    <label>Gender<select name="g"><option>Laki-laki</option><option>Perempuan</option></select></label>
+    <button class="go salin" type="submit">Salin kartu</button>
+  </form>
+  <p class="cat">Isi kartu, salin, lalu kirim ke admin saat masuk grup untuk perkenalan.</p>
+</div></section>
+
+<footer><div class="w">Shadow Covenant. Be part of the covenant, not the chaos.</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="sc-data.js"></script>
+<script>
+var aturan=[
+["Saling menghormati","Tidak ada ruang untuk hinaan, merendahkan, atau memicu konflik."],
+["Tidak spam","Hindari pesan, sticker, atau media berlebihan yang mengganggu kenyamanan."],
+["Tidak kirim konten negatif","Kebencian, kekerasan, atau konten tidak pantas tidak diperbolehkan."],
+["Gunakan bahasa yang sopan","Santai boleh, tapi tetap tahu batas."],
+["Tidak promosi tanpa izin admin","Semua promosi harus lewat persetujuan admin."],
+["Ikuti arahan admin","Keputusan admin dan leader bersifat final, demi kebaikan bersama."],
+["Tetap aktif dan solid","Loyalitas dan kebersamaan adalah fondasi kita."],
+["Jaga kenyamanan bersama","Setiap member berhak merasa aman. Ada masalah? Selesaikan baik-baik atau hubungi admin."],
+["What stays here, stays here","Privasi member adalah prioritas. Jangan sebarkan isi grup ke luar."],
+["Be part of the covenant, not the chaos","Jadilah bagian dari kekuatan, bukan sumber masalah."]];
+document.getElementById("ar").innerHTML=aturan.map(function(r){return "<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"}).join("");
+
+news.orderBy("ts","desc").limit(40).onSnapshot(function(s){
+  var el=document.getElementById("tl");
+  if(s.empty){el.innerHTML='<li class="kosong">Belum ada berita.</li>';return}
+  el.innerHTML=s.docs.map(function(d){var n=d.data();
+    return "<li><time>"+waktu(n.ts)+"</time><span class='k'>"+esc(n.cat)+"</span><h3>"+esc(n.title)+"</h3><p>"+esc(n.body)+"</p></li>"}).join("");
+},function(){document.getElementById("tl").innerHTML='<li class="kosong">Berita belum bisa dimuat. Coba lagi nanti.</li>'});
+
+document.getElementById("mc").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=Object.fromEntries(new FormData(e.target));
+  var t="🃏 SHADOW COVENANT – MEMBER CARD\n🖤 “From the shadows, we rise.” 🖤\n━━━━━━━━━━━━━━━━━━━━━━\n👤 Username Roblox\n➤ "+v.u+"\n🎮 Nama Panggilan\n➤ "+v.n+"\n📊 Status\n➤ "+v.s+"\n📍 Asal Kota\n➤ "+v.k+"\n🎂 Umur\n➤ "+v.a+"\n⚧️ Gender\n➤ "+v.g+"\n━━━━━━━━━━━━━━━━━━━━━━";
+  var b=e.target.querySelector("button");
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){
+    var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();
+  }).then(function(){b.textContent="Tersalin";setTimeout(function(){b.textContent="Salin kartu"},1800)});
+});
+</script>
+</body>
+</html>
