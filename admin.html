@@ -45,10 +45,8 @@ progress{width:100%}
   </form>
 
   <div id="bukan" class="kotak" hidden>
-    <h2>Akun ini belum terdaftar sebagai admin</h2>
-    <p>Buka Firebase Console, Firestore, lalu buat dokumen di koleksi <b>admins</b> dengan ID dokumen ini:</p>
-    <input id="uid" readonly aria-label="UID akun">
-    <p class="ket">Setelah dibuat, muat ulang halaman ini.</p>
+    <h2>Akses admin ditolak</h2>
+    <p>Email <b id="surel"></b> belum bisa dipakai sebagai admin. Pastikan isi <b>firestore.rules</b> terbaru sudah di-Publish di Firebase, dan email ini ada di daftar admin di dalamnya.</p>
     <div><button class="polos" data-keluar>Keluar</button></div>
   </div>
 

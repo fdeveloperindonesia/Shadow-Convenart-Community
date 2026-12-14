@@ -179,8 +179,20 @@ var Chat = (function () {
       var nick = gabung.querySelector("input").value;
       var siap = saya ? Promise.resolve() : auth.signInAnonymously().then(function (c) { saya = c.user; });
       siap.then(function () { return simpanNick(nick); })
-        .catch(function () { lapor("Gagal gabung. Nama minimal 2 huruf, dan login tamu (Anonymous) harus aktif di Firebase."); });
+        .catch(function (er) { info.textContent = sebabGagal(er); });
     };
+    function sebabGagal(er) {
+      var k = (er && er.code) || "";
+      if (!er) return "Nama panggilan minimal 2 huruf.";
+      if (k === "auth/operation-not-allowed" || k === "auth/admin-restricted-operation")
+        return "Login tamu belum aktif. Admin: Firebase > Authentication > Sign-in method > aktifkan Anonymous.";
+      if (k === "permission-denied")
+        return "Ditolak Firestore. Admin: publish isi firestore.rules di Firebase > Firestore > Rules.";
+      if (k === "auth/operation-not-supported-in-this-environment")
+        return "Website dibuka langsung dari file. Upload dulu ke hosting, lalu buka lewat alamat https.";
+      if (k === "auth/network-request-failed" || k === "unavailable") return "Koneksi bermasalah. Coba lagi.";
+      return "Gagal gabung (" + (k || er.message) + ").";
+    }
     q(".cht-aku").onclick = function () {
       var n = prompt("Ganti nama panggilan", profil.nick);
       if (n) simpanNick(n).catch(function () { lapor("Nama harus 2 sampai 20 huruf."); });

@@ -337,10 +337,10 @@ auth.onAuthStateChanged(function (u) {
   var tamu = !u || u.isAnonymous;
   $("lg").hidden = !tamu; $("pn").hidden = true; $("bukan").hidden = true;
   if (tamu) return;
-  db.collection("admins").doc(u.uid).get().then(function (d) {
-    if (d.exists) { $("pn").hidden = false; dengar(); }
-    else { $("bukan").hidden = false; $("uid").value = u.uid; }
-  }).catch(function () { $("bukan").hidden = false; $("uid").value = u.uid; });
+  /* hanya email yang terdaftar di firestore.rules yang boleh menulis dokumen ini */
+  db.collection("admins").doc(u.uid).set({ aktif: true }).then(function () {
+    $("pn").hidden = false; dengar();
+  }).catch(function () { $("bukan").hidden = false; $("surel").textContent = u.email || "ini"; });
 });
 $("lg").onsubmit = function (e) {
   e.preventDefault(); $("le").textContent = "";

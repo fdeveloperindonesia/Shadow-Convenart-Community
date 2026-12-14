@@ -3,8 +3,16 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function masuk() { return request.auth != null; }
-    /* Admin = UID yang kamu daftarkan sendiri di koleksi "admins" lewat Firebase Console */
-    function admin() { return masuk() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    /* Admin = akun dengan email di daftar ini. Semua email di sini HARUS sudah dibuat
+       di Authentication > Users. Tamu tidak punya email, jadi tidak pernah lolos. */
+    function admin() {
+      return masuk() && request.auth.token.get('email', '') in [
+        "developer@shadowconvenant.com",
+        "adminprincess@shadowconvenant.com",
+        "daniel@shadowconvenant.com",
+        "unknown@shadowconvenant.com"
+      ];
+    }
     function staf() { return admin() || (masuk() && exists(/databases/$(database)/documents/mods/$(request.auth.uid))); }
     function sanksiSaya() { return /databases/$(database)/documents/sanksi/$(request.auth.uid); }
     /* diban permanen atau sedang di-kick */
@@ -22,7 +30,13 @@ service cloud.firestore {
     match /settings/{id} { allow read: if true; allow write: if admin(); }
     match /privat/{id} { allow read, write: if admin(); }
 
-    match /admins/{uid} { allow read: if masuk(); allow write: if false; }
+    /* terisi otomatis saat admin login di admin.html; dipakai untuk label Admin di chat */
+    match /admins/{uid} {
+      allow read: if masuk();
+      allow create, update: if admin() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['aktif']);
+      allow delete: if admin();
+    }
     match /mods/{uid} { allow read: if masuk(); allow write: if admin(); }
 
     match /users/{uid} {

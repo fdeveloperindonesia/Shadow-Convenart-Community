@@ -1,6 +1,6 @@
 # Panduan pasang Shadow Covenant
 
-Lakukan berurutan. Tanpa langkah 1 sampai 4, chat dan panel admin tidak jalan.
+Lakukan semuanya. Tanpa langkah 1 sampai 4, chat dan panel admin tidak jalan.
 
 ## 1. Aktifkan login di Firebase
 Buka https://console.firebase.google.com, pilih project `shadow-convenant`,
@@ -8,19 +8,18 @@ menu Authentication, tab Sign-in method. Aktifkan:
 - **Anonymous** (untuk tamu yang mau chat)
 - **Email/Password** (untuk admin, mungkin sudah aktif)
 
-## 2. Daftarkan admin
-1. Upload website dulu (langkah 4), buka `admin.html`, login pakai email admin.
-2. Halaman akan menampilkan UID akunmu. Salin.
-3. Firebase Console, Firestore Database, **Start collection**: `admins`,
-   Document ID: tempel UID tadi, tambah field apa saja (misal `nama` = `Daniel`).
-4. Muat ulang `admin.html`. Ulangi untuk tiap admin.
+## 2. Cek akun admin
+Admin ditentukan lewat daftar email di `firestore.rules`. Di Authentication, tab
+**Users**, pastikan **keempat email** di daftar itu sudah dibuat. Email yang ada di
+daftar tapi belum dibuat bisa didaftarkan orang lain, jadi buat akunnya atau hapus
+dari daftar.
 
 ## 3. Pasang aturan keamanan (WAJIB)
-Firestore Database, tab **Rules**, hapus isinya, tempel seluruh isi
-`firestore.rules`, klik **Publish**. Simpan salinan aturan lama dulu untuk jaga-jaga.
+Firestore Database, tab **Rules**. Simpan salinan aturan lama, hapus isinya, tempel
+seluruh isi `firestore.rules`, klik **Publish**.
 
-Jangan lewati ini: dengan login tamu aktif, aturan lama bisa saja membolehkan
-tamu mengubah berita.
+Setelah itu tiap admin cukup login sekali di `admin.html`. Label **Admin** di chat
+muncul otomatis, tanpa perlu membuat koleksi apa pun.
 
 ## 4. Upload website
 Pilih salah satu:
