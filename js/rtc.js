@@ -63,7 +63,17 @@ var RTC = (function () {
         }
       });
     });
-    return { stop: function () { stop(); Object.keys(peers).forEach(tutup); } };
+    return {
+      stop: function () { stop(); Object.keys(peers).forEach(tutup); },
+      /* tukar gambar (kamera <-> layar) tanpa memutus penonton */
+      ganti: function (track) {
+        stream.getVideoTracks().forEach(function (t) { stream.removeTrack(t); });
+        stream.addTrack(track);
+        Object.keys(peers).forEach(function (k) {
+          peers[k].pc.getSenders().forEach(function (s) { if (s.track && s.track.kind === "video") s.replaceTrack(track); });
+        });
+      }
+    };
   }
 
   /* sisi penonton */

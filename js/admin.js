@@ -1,6 +1,6 @@
 kepala("admin");
 var unsubs = [], pv = Siaran.mount($("pv")), dirty = false;
-var st = {}, cloud = {}, stream = null, host = null, daftar = [], ubahId = null, ubahMedia = null;
+var cloud = {}, daftar = [], ubahId = null, ubahMedia = null;
 
 function pesan(id, teks, salah) { $(id).className = "m" + (salah ? " e" : ""); $(id).textContent = teks; }
 
@@ -155,73 +155,6 @@ $("ls").onclick = function (e) {
   }
 };
 
-/* ---------- siaran ---------- */
-function pilihMode() {
-  ["video", "link", "kamera"].forEach(function (m) { $("m-" + m).hidden = $("md").value !== m; });
-}
-$("md").onchange = pilihMode;
-function matikanKamera() {
-  if (host) { host.stop(); host = null; }
-  if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
-  $("kam").hidden = true; $("kn").textContent = "";
-}
-function ambil(layar) {
-  var d = navigator.mediaDevices;
-  if (!d || (layar && !d.getDisplayMedia)) return pesan("sm2", "Browser ini tidak mendukungnya.", true);
-  var p = layar ? d.getDisplayMedia({ video: true, audio: true }) : d.getUserMedia({ video: { facingMode: "user" }, audio: true });
-  p.then(function (s) {
-    matikanKamera();
-    stream = s; $("kam").srcObject = s; $("kam").hidden = false;
-    pesan("sm2", "Gambar siap. Klik Mulai siaran.");
-  }).catch(function () { pesan("sm2", "Izin kamera atau layar ditolak.", true); });
-}
-$("kk").onclick = function () { ambil(false); };
-$("ky").onclick = function () { ambil(true); };
-
-function mulai(data) {
-  return statusLive.set(Object.assign({ aktif: true, ts: Date.now(), mulai: cap(), judul: $("sj").value.trim(), sela: "" }, data));
-}
-$("go").onclick = function () {
-  var mode = $("md").value, siap;
-  $("go").disabled = true; pesan("sm2", "Menyiapkan…");
-  if (mode === "studio") siap = Promise.resolve({ mode: mode, url: "" });
-  else if (mode === "video") {
-    var f = $("sf").files[0];
-    siap = (f ? unggah(f, $("sg")) : mediaLink($("su").value)).then(function (m) {
-      if (m.type !== "video") throw new Error("Itu bukan video. Upload file video atau pakai link mp4.");
-      $("su").value = m.url; $("sf").value = "";
-      return { mode: mode, url: m.url };
-    });
-  } else if (mode === "link") {
-    var u = urlAman($("sk").value);
-    siap = u && srcTanam(u) ? Promise.resolve({ mode: mode, url: u }) : Promise.reject(new Error("Tempel link YouTube, Twitch, atau Player link Cloudinary."));
-  } else {
-    siap = stream ? Promise.resolve({ mode: mode, url: "" }) : Promise.reject(new Error("Pilih kamera atau layar dulu."));
-  }
-  siap.then(function (d) {
-    if (d.mode === "kamera") {
-      if (host) host.stop();
-      host = RTC.siarkan(stream, function (n) { $("kn").textContent = n + " penonton tersambung."; });
-    } else matikanKamera();
-    return mulai(d);
-  }).then(function () { pesan("sm2", "Siaran dimulai."); })
-  .catch(function (er) { pesan("sm2", (er && er.message) || "Gagal memulai siaran.", true); })
-  .then(function () { $("go").disabled = false; });
-};
-$("end").onclick = function () {
-  if (!confirm("Akhiri siaran sekarang?")) return;
-  matikanKamera();
-  statusLive.set({ aktif: false, ts: Date.now() }).then(function () { pesan("sm2", "Siaran diakhiri."); })
-  .catch(function () { pesan("sm2", "Gagal mengakhiri siaran.", true); });
-};
-function sela(t) {
-  statusLive.set({ sela: t }, { merge: true }).then(function () { pesan("sm2", t ? "Breaking news tayang." : "Breaking news diturunkan."); })
-  .catch(function () { pesan("sm2", "Gagal.", true); });
-}
-$("brOn").onclick = function () { sela($("br").value.trim()); };
-$("brOff").onclick = function () { sela(""); };
-addEventListener("beforeunload", function (e) { if (host) { e.preventDefault(); e.returnValue = ""; } });
-
 /* ---------- studio ---------- */
 $("sm").onclick = function () {
   pengaturan.set(baca()).then(function () { dirty = false; pesan("st", "Tersimpan."); })
@@ -292,11 +225,7 @@ function dengar() {
     }).join("") : '<p class="ket">Belum ada berita.</p>';
   }));
   unsubs.push(statusLive.onSnapshot(function (d) {
-    st = d.exists ? d.data() : {};
-    var on = st.aktif === true;
-    $("sl").textContent = on ? "Sedang on air" : "Siaran mati";
-    $("end").disabled = !on; $("brOn").disabled = $("brOff").disabled = !on;
-    $("go").textContent = on ? "Ganti siaran" : "Mulai siaran";
+    Studio.keadaan(d.exists ? d.data({ serverTimestamps: "estimate" }) : {});
   }));
   unsubs.push(db.collection("channels").orderBy("urut").onSnapshot(function (s) {
     chs = s.docs.map(function (d) { return d.id; });
@@ -347,5 +276,4 @@ $("lg").onsubmit = function (e) {
   auth.signInWithEmailAndPassword($("em").value, $("pw").value).then(function () { $("pw").value = ""; })
   .catch(function () { $("le").textContent = "Email atau password salah."; });
 };
-[].forEach.call(document.querySelectorAll("[data-keluar]"), function (b) { b.onclick = function () { matikanKamera(); auth.signOut(); }; });
-pilihMode();
+[].forEach.call(document.querySelectorAll("[data-keluar]"), function (b) { b.onclick = function () { Studio.matikan(); auth.signOut(); }; });

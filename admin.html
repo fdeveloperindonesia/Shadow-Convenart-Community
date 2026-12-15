@@ -8,6 +8,7 @@
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/studio.css">
 <style>
 body{background:var(--alas)}
 main{max-width:980px;margin:0 auto;padding:22px 18px 50px}
@@ -72,40 +73,38 @@ progress{width:100%}
     </section>
 
     <section id="p-siaran" hidden>
-      <div class="kotak">
-        <h2 id="sl">Memeriksa status siaran…</h2>
-        <label>Judul siaran<input id="sj" maxlength="80" placeholder="contoh: Mabar akhir pekan"></label>
-        <label>Sumber siaran<select id="md">
-          <option value="studio">Studio berita otomatis (narator membacakan berita)</option>
-          <option value="video">Putar video yang diupload</option>
-          <option value="link">Live YouTube, Twitch, atau Cloudinary</option>
-          <option value="kamera">Kamera atau layar perangkat ini</option>
-        </select></label>
-
-        <div id="m-video" hidden>
-          <label>Upload video<input type="file" id="sf" accept="video/*"></label>
-          <progress id="sg" max="100" value="0" hidden></progress>
-          <label>Atau link video mp4<input type="url" id="su" placeholder="https://"></label>
-          <p class="ket">Video diputar berulang, dan semua penonton melihat bagian yang sama.</p>
+      <div class="obs">
+        <div class="obs-monitor">
+          <div><h3>Preview <span id="preNama"></span></h3><div class="obs-layar" id="monPre"></div></div>
+          <div class="pro"><h3>Program, yang dilihat penonton <span id="proNama"></span></h3><div class="obs-layar" id="monPro"></div></div>
         </div>
-        <div id="m-link" hidden>
-          <label>Link live<input type="url" id="sk" placeholder="https://youtube.com/live/..."></label>
-          <p class="ket">Paling cocok untuk penonton banyak. Mulai live di YouTube, Twitch, atau Cloudinary dulu, lalu tempel linknya. Untuk Cloudinary, pakai <b>Player link</b>.</p>
+        <div class="obs-dok">
+          <div><h4>Sumber</h4><div id="sumber">
+            <button type="button" data-s="studio">Studio berita</button><button type="button" data-s="kamera">Kamera</button>
+            <button type="button" data-s="layar">Layar</button><button type="button" data-s="video">Video</button><button type="button" data-s="link">Link live</button>
+          </div></div>
+          <div><h4>Properti sumber</h4>
+            <div id="m-studio">Berita tampil bergantian dengan narator. Atur gayanya di tab Tampilan studio.</div>
+            <div id="m-kamera" hidden><button type="button" id="kk">Nyalakan kamera</button><p>Maksimal 8 penonton. Halaman ini harus tetap terbuka.</p></div>
+            <div id="m-layar" hidden><button type="button" id="ky">Pilih layar</button><p>Hanya di laptop atau PC. Suara komputer ikut kalau opsi berbagi audio dicentang.</p></div>
+            <div id="m-video" hidden><label>Upload video<input type="file" id="sf" accept="video/*"></label><progress id="sg" max="100" value="0" hidden></progress><label>Atau link mp4<input type="url" id="su" placeholder="https://"></label></div>
+            <div id="m-link" hidden><label>Link YouTube, Twitch, atau Player link Cloudinary<input type="url" id="sk" placeholder="https://"></label></div>
+            <label>Judul siaran<input id="sj" maxlength="80" placeholder="contoh: Mabar akhir pekan"></label>
+            <label>Breaking news (video, link, kamera, layar)<input id="br" maxlength="140"></label>
+            <div class="baris"><button type="button" id="brOn">Tayangkan teks</button><button type="button" id="brOff">Turunkan teks</button></div>
+          </div>
+          <div><h4>Mixer audio (kamera dan layar)</h4>
+            <div class="mx"><label>Mikrofon <input type="checkbox" id="mxMikOn" checked aria-label="Mikrofon aktif"></label><input type="range" id="mxMik" min="0" max="150" value="100" aria-label="Volume mikrofon"></div>
+            <div class="mx"><label>Suara komputer <input type="checkbox" id="mxLayarOn" checked aria-label="Suara komputer aktif"></label><input type="range" id="mxLayar" min="0" max="150" value="100" aria-label="Volume suara komputer"></div>
+            <div>Level keluaran</div><div class="obs-vu"><i id="vu"></i></div>
+          </div>
+          <div><h4>Kontrol</h4>
+            <button type="button" id="go">Mulai siaran</button>
+            <button type="button" class="merah" id="end" disabled>Akhiri siaran</button>
+            <a class="tombol" href="live.html" target="_blank" rel="noopener">Buka halaman live</a>
+          </div>
         </div>
-        <div id="m-kamera" hidden>
-          <div class="baris"><button type="button" class="polos" id="kk">Pakai kamera</button><button type="button" class="polos" id="ky">Bagikan layar</button></div>
-          <video id="kam" autoplay muted playsinline hidden></video>
-          <p class="ket">Untuk penonton sedikit (maksimal 8 orang). Halaman ini harus tetap terbuka selama siaran. Bagikan layar hanya tersedia di laptop atau PC.</p>
-          <p class="m" id="kn"></p>
-        </div>
-
-        <div class="baris"><button class="merah" id="go">Mulai siaran</button><button class="polos" id="end">Akhiri siaran</button><a class="tombol polos" href="live.html" target="_blank" rel="noopener">Buka halaman live</a></div>
-        <div class="m" id="sm2" role="status"></div>
-      </div>
-      <div class="kotak">
-        <h3>Breaking news di layar</h3>
-        <label>Teks (tampil di mode video, link, dan kamera)<input id="br" maxlength="140"></label>
-        <div class="baris"><button id="brOn">Tayangkan</button><button class="polos" id="brOff">Turunkan</button></div>
+        <div class="obs-status"><span class="m" id="sm2" role="status">Pilih sumber, cek di Preview, lalu klik Mulai siaran.</span><span id="kn"></span><span id="obsJam">00:00:00</span><span id="obsLive"><span id="sl">OFFLINE</span></span></div>
       </div>
     </section>
 
@@ -198,6 +197,7 @@ progress{width:100%}
 <script src="js/rtc.js"></script>
 <script src="js/chat.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/studio.js"></script>
 <script src="js/admin-aktivitas.js"></script>
 </body>
 </html>

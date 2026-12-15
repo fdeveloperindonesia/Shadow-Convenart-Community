@@ -40,6 +40,14 @@ Batas paket gratis: video 100 MB, gambar 10 MB, dan ada kuota bulanan.
 Nama preset hanya bisa dibaca admin. Jangan dibagikan.
 
 ## Cara siaran (admin, tab Siaran)
+Tampilannya seperti OBS:
+1. Pilih **Sumber** di kiri (studio berita, kamera, layar, video, atau link).
+2. Cek hasilnya di **Preview**. Penonton belum melihat apa pun.
+3. Klik **Mulai siaran**. Layar **Program** menunjukkan yang dilihat penonton.
+4. Mau ganti sumber saat live: pilih sumber lain, cek Preview, klik **Tayangkan Preview**.
+   Pindah antara kamera dan layar tidak memutus penonton.
+5. **Akhiri siaran** kalau sudah selesai.
+
 | Sumber | Cocok untuk |
 |---|---|
 | Studio berita otomatis | Berita tampil bergantian dengan narator, seperti TV |
