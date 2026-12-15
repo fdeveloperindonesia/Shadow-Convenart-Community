@@ -111,7 +111,39 @@ service cloud.firestore {
           && getAfter(userRef()).data.lastMsg == request.time
           && getAfter(userRef()).data.lastId == id;
         allow delete: if staf() || (masuk() && resource.data.uid == request.auth.uid);
-        allow update: if false;
+        /* reaksi: tiap orang hanya boleh mengubah reaksinya sendiri */
+        allow update: if masuk() && !diblokir() && !dimute()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reaksi'])
+          && request.resource.data.reaksi.diff(resource.data.get('reaksi', {})).affectedKeys().hasOnly([request.auth.uid])
+          && (!(request.auth.uid in request.resource.data.reaksi)
+              || request.resource.data.reaksi[request.auth.uid] in ['👍', '❤️', '😂', '🔥', '😮']);
+      }
+    }
+
+    match /galeri/{id} { allow read: if true; allow write: if admin(); }
+
+    match /agenda/{id} {
+      allow read: if true;
+      allow write: if admin();
+      match /ikut/{uid} {
+        allow read: if true;
+        allow create, update: if masuk() && request.auth.uid == uid && !diblokir()
+          && request.resource.data.keys().hasOnly(['nick'])
+          && request.resource.data.nick == get(/databases/$(database)/documents/users/$(uid)).data.nick;
+        allow delete: if admin() || (masuk() && request.auth.uid == uid);
+      }
+    }
+
+    match /polling/{id} {
+      allow read: if true;
+      allow write: if admin();
+      match /suara/{uid} {
+        allow read: if true;
+        allow create, update: if masuk() && request.auth.uid == uid && !diblokir()
+          && request.resource.data.keys().hasOnly(['p'])
+          && request.resource.data.p is int && request.resource.data.p >= 0
+          && request.resource.data.p < get(/databases/$(database)/documents/polling/$(id)).data.pilihan.size()
+          && get(/databases/$(database)/documents/polling/$(id)).data.tutup == false;
       }
     }
 

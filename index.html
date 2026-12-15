@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/event.css">
+<link rel="stylesheet" href="css/aktivitas.css">
+<link rel="stylesheet" href="css/beranda.css">
 <style>
 .kilat{background:var(--merah);color:#fff}
 .kilat .w{display:flex;gap:14px;align-items:center;min-height:42px}
@@ -19,7 +21,7 @@
 .utama figure{aspect-ratio:16/9;background:#000;margin-bottom:14px}
 .utama h1{font-size:clamp(30px,4.6vw,52px)}
 .utama a:hover h1,.daftar a:hover h3{text-decoration:underline;text-underline-offset:3px}
-.utama p{font:19px/1.55 var(--baca);color:#3a3a41;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.utama p{font:19px/1.55 var(--baca);color:var(--tinta);margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:13px;color:var(--abu)}
 .meta b{color:var(--ungu);margin-right:8px}
 figure{position:relative;overflow:hidden}
@@ -40,7 +42,7 @@ figure.vid::after{content:"";position:absolute;left:10px;bottom:10px;width:34px;
 .judul h2{font-size:28px}
 .saring{display:flex;flex-wrap:wrap;gap:6px}
 .saring button{background:none;color:var(--tinta);border-color:var(--garis);padding:5px 12px;font-size:13px}
-.saring button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.saring button[aria-pressed=true]{background:var(--tinta);color:var(--kertas);border-color:var(--tinta)}
 .daftar{list-style:none}
 .daftar li{border-bottom:1px solid var(--garis)}
 .daftar a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:16px 0;text-decoration:none}
@@ -71,6 +73,15 @@ section{padding-top:44px}
 <body>
 <div class="kilat" id="kilat" hidden><div class="w"><strong>Terkini</strong><a id="kilatIsi" href="#berita"></a></div></div>
 
+<div class="sampul"><div class="w">
+  <div>
+    <h1>Shadow Covenant</h1>
+    <p>From the shadows, we rise. Komunitas Roblox untuk mabar, ngobrol, dan saling jaga.</p>
+    <div class="sampul-aksi"><a class="tombol merah" href="chat.html">Masuk chat</a><a class="tombol polos" href="aktivitas.html">Lihat agenda</a><a class="tombol polos" href="#kartu">Buat member card</a></div>
+  </div>
+  <img src="logo.png" alt="">
+</div></div>
+
 <a class="pita" id="pita" href="event.html" hidden><div class="w"><h2 id="pitaJudul"></h2><div class="hitung" id="pitaHitung"></div></div></a>
 
 <main class="w">
@@ -87,8 +98,13 @@ section{padding-top:44px}
     </aside>
   </div>
 
+  <section class="dua">
+    <div><div class="judul"><h2>Agenda terdekat</h2><a href="aktivitas.html">Semua agenda</a></div><div id="agd"></div></div>
+    <div><div class="judul"><h2>Polling</h2></div><div id="pol"></div></div>
+  </section>
+
   <section id="berita">
-    <div class="judul"><h2>Berita komunitas</h2><div class="saring" id="saring"></div></div>
+    <div class="judul"><h2>Berita komunitas</h2><div class="saring" id="saring"></div><input type="search" id="cari" placeholder="Cari berita" aria-label="Cari berita"></div>
     <ul class="daftar" id="daftar"></ul>
   </section>
 
@@ -125,9 +141,12 @@ section{padding-top:44px}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="js/config.js"></script>
 <script src="js/sc.js"></script>
 <script src="js/event.js"></script>
+<script src="js/member.js"></script>
+<script src="js/aktivitas.js"></script>
 <script>
 kepala("beranda");
 $("wa").href = SC_WA;
@@ -170,10 +189,15 @@ function gambar() {
   if (kat.indexOf(pilih) < 0) pilih = "Semua";
   $("saring").innerHTML = kat.map(function (k) { return '<button aria-pressed="' + (k === pilih) + '" data-k="' + esc(k) + '">' + esc(k) + "</button>"; }).join("");
   var list = pilih === "Semua" ? semua.slice(1) : semua.filter(function (n) { return n.cat === pilih; });
+  var k = $("cari").value.trim().toLowerCase();
+  if (k) list = semua.filter(function (n) { return (pilih === "Semua" || n.cat === pilih) && (n.title + " " + (n.body || "")).toLowerCase().indexOf(k) >= 0; });
   $("daftar").innerHTML = list.length ? list.map(function (n) {
     return '<li><a href="' + link(n) + '"><div>' + meta(n) + "<h3>" + esc(n.title) + "</h3><p>" + esc(n.body) + "</p></div>" + thumb(n) + "</a></li>";
-  }).join("") : '<li class="kosong">Belum ada berita lain.</li>';
+  }).join("") : '<li class="kosong">' + (k ? "Tidak ada berita yang cocok." : "Belum ada berita lain.") + "</li>";
 }
+$("cari").oninput = gambar;
+Aktivitas.agenda($("agd"), 3);
+Aktivitas.polling($("pol"), 1);
 $("saring").onclick = function (e) { var k = e.target.getAttribute("data-k"); if (k) { pilih = k; gambar(); } };
 news.orderBy("ts", "desc").limit(40).onSnapshot(function (s) {
   semua = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });

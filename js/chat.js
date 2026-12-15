@@ -8,7 +8,7 @@ var Chat = (function () {
     { id: "info-roblox", nama: "info-roblox", topik: "Update dan info game", urut: 4 },
     { id: "tahun-baru", nama: "tahun-baru", topik: "Ucapan dan harapan tahun baru", urut: 5 }
   ];
-  var SATUAN = { m: 60000, j: 3600000, h: 86400000 };
+  var EMOJI = ["👍", "❤️", "😂", "🔥", "😮"];
 
   function mount(root, opts) {
     opts = opts || {};
@@ -79,6 +79,22 @@ var Chat = (function () {
         (staf() ? '<button type="button" class="polos" data-lepas>Lepas</button>' : "");
     }
 
+    function reaksiHtml(m) {
+      var r = m.reaksi || {};
+      var h = EMOJI.map(function (e) {
+        var n = Object.keys(r).filter(function (k) { return r[k] === e; }).length;
+        return n ? '<button type="button" data-r="' + e + '" aria-pressed="' + !!(saya && r[saya.uid] === e) + '">' + e + " " + n + "</button>" : "";
+      }).join("");
+      return h ? '<div class="reaksi">' + h + "</div>" : "";
+    }
+    /* satu reaksi per orang per pesan; pilih yang sama lagi untuk mencabut */
+    function beriReaksi(m, e) {
+      if (!saya || !profil || !m.id) return lapor("Gabung chat dulu untuk memberi reaksi.");
+      var d = {};
+      d["reaksi." + saya.uid] = (m.reaksi || {})[saya.uid] === e ? firebase.firestore.FieldValue.delete() : e;
+      ref().collection("pesan").doc(m.id).update(d).catch(gagal);
+    }
+
     function gambar() {
       var dekat = isi.scrollHeight - isi.scrollTop - isi.clientHeight < 90;
       var lalu = null;
@@ -91,7 +107,7 @@ var Chat = (function () {
           (m.balas ? '<div class="kutip">' + esc(m.balas.nick) + ": " + esc(m.balas.text) + "</div>" : "") +
           (sambung ? "" : '<div class="siapa"><button type="button" data-orang style="color:' + warna(m.uid) + '">' + esc(m.nick) + "</button>" +
             '<small class="tag">#' + esc(m.uid.slice(0, 4)) + "</small>" + lencana(m.uid) + "<time>" + waktu(t) + "</time></div>") +
-          '<div class="teks">' + teks(m.text) + '</div><button type="button" class="opsi" data-opsi aria-label="Opsi pesan">⋯</button></div>';
+          '<div class="teks">' + teks(m.text) + "</div>" + reaksiHtml(m) + '<button type="button" class="opsi" data-opsi aria-label="Opsi pesan">⋯</button></div>';
       }).join("") : '<p class="sepi">Belum ada pesan. Mulai obrolannya.</p>';
       if (dekat) isi.scrollTop = isi.scrollHeight;
     }
@@ -136,9 +152,12 @@ var Chat = (function () {
         if (admin()) a.push(["ban", "Ban permanen"], mods[m.uid] ? ["turun", "Cabut moderator"] : ["naik", "Jadikan moderator"]);
       }
       dlg.innerHTML = "<h3>" + esc(m.nick) + ' <small class="tag">#' + esc(m.uid.slice(0, 4)) + "</small></h3>" +
+        (m.id && profil ? '<div class="pilih-emoji">' + EMOJI.map(function (e) { return '<button type="button" data-e="' + e + '">' + e + "</button>"; }).join("") + "</div>" : "") +
         '<div class="cht-menu">' + a.map(function (x) { return '<button type="button" class="polos' + (x[0] === "ban" ? " bahaya" : "") + '" data-a="' + x[0] + '">' + x[1] + "</button>"; }).join("") +
         '<button type="button" data-a="tutup">Tutup</button></div>';
       dlg.onclick = function (e) {
+        var em = e.target.getAttribute("data-e");
+        if (em) { dlg.close(); return beriReaksi(m, em); }
         var k = e.target.getAttribute("data-a");
         if (!k) return;
         dlg.close();
@@ -159,6 +178,7 @@ var Chat = (function () {
 
     isi.onclick = function (e) {
       var row = e.target.closest(".psn");
+      if (row && e.target.hasAttribute("data-r")) return beriReaksi(pesan[row.getAttribute("data-i")], e.target.getAttribute("data-r"));
       if (row && (e.target.hasAttribute("data-orang") || e.target.hasAttribute("data-opsi"))) menu(pesan[row.getAttribute("data-i")]);
     };
     q(".cht-pin").onclick = function (e) {

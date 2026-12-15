@@ -45,3 +45,10 @@ dialog::backdrop{background:#000a}
 footer{background:#000;color:#a5a5ad;padding:28px 0;font-size:14px;margin-top:48px}
 @media(max-width:560px){.kepala time{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.kanan{display:flex;align-items:center;gap:14px}
+#ktema{padding:5px 10px;font-size:12px;white-space:nowrap}
+html.gelap{--tinta:#ececf1;--abu:#a2a2ae;--garis:#32323c;--kertas:#141418;--alas:#1d1d23;--ungu:#8b63e8;color-scheme:dark}
+html.gelap input,html.gelap select,html.gelap textarea{background:#1d1d23;border-color:#45454f}
+html.gelap :where(button:not(.polos):not(.merah),.tombol:not(.polos):not(.merah)){color:#141418}
+html.gelap :where(button:not(.polos):not(.merah),.tombol:not(.polos):not(.merah)):hover{background:#c9c9d3}
+html.gelap dialog{background:#1d1d23}

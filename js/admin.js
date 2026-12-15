@@ -194,7 +194,7 @@ $("go").onclick = function () {
     });
   } else if (mode === "link") {
     var u = urlAman($("sk").value);
-    siap = u && srcTanam(u) ? Promise.resolve({ mode: mode, url: u }) : Promise.reject(new Error("Tempel link YouTube atau Twitch yang benar."));
+    siap = u && srcTanam(u) ? Promise.resolve({ mode: mode, url: u }) : Promise.reject(new Error("Tempel link YouTube, Twitch, atau Player link Cloudinary."));
   } else {
     siap = stream ? Promise.resolve({ mode: mode, url: "" }) : Promise.reject(new Error("Pilih kamera atau layar dulu."));
   }

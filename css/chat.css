@@ -39,3 +39,15 @@
 .cht-menu{display:grid;gap:6px;margin-top:14px;max-height:65vh;overflow-y:auto}
 .cht-menu .bahaya{color:var(--merah);border-color:var(--merah)}
 .cht dialog .tag{font-size:13px}
+.cht button,html.gelap .cht button:not(.polos):not(.merah){color:#fff}
+.cht button.polos{color:inherit}
+.cht-menu,.cht dialog h3{color:var(--tinta)}
+.cht .cht-menu button.polos{color:var(--tinta)}
+.cht .cht-menu button.bahaya{color:var(--merah)}
+.cht dialog button:not(.polos){color:var(--kertas)}
+.cht .siapa button{background:none}
+.reaksi{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0}
+.cht .reaksi button,html.gelap .cht .reaksi button{background:#32353b;border:1px solid #32353b;color:#fff;padding:1px 8px;font-size:13px;border-radius:10px}
+.cht .reaksi button[aria-pressed=true],html.gelap .cht .reaksi button[aria-pressed=true]{border-color:#8b63e8;background:#3b2f63}
+.pilih-emoji{display:flex;gap:6px;margin-top:12px}
+.cht .pilih-emoji button{font-size:20px;padding:6px 10px;background:transparent;border-color:var(--garis)}

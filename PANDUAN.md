@@ -59,6 +59,16 @@ Event hilang sendiri 7 hari setelah tahun baru.
 
 Kalau `firestore.rules` versi sebelumnya sudah terpasang, publish ulang yang baru.
 
+## Aktivitas, reaksi, dan mode gelap
+- **Agenda mabar** dan **polling** dibuat di `admin.html`, tab *Agenda & polling*. Member tinggal klik.
+- **Galeri** diisi dari tab *Galeri* (upload butuh Cloudinary, link bisa langsung).
+- **Reaksi chat:** ketuk titik tiga pada pesan, pilih emoji.
+- **Mode gelap:** tombol di kanan atas, tersimpan di perangkat masing-masing.
+- **Live Cloudinary:** di halaman Live Streams Cloudinary klik *Activate*, mulai siaran dari OBS
+  memakai RTMP Url dan Stream Key, lalu tempel **Player link** di tab *Siaran*. Jangan bagikan Stream Key.
+
+Versi ini punya aturan baru, jadi **publish ulang `firestore.rules`**.
+
 ## Moderasi chat
 Klik nama orang (atau tombol titik tiga di pesan):
 - **Moderator:** mute, cabut mute, kick 10 menit, hapus pesan, sematkan,
