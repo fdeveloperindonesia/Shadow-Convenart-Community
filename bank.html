@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadow Covenant Bank</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="neon.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--ink);color:var(--bone);font:16px/1.5 Barlow,sans-serif;display:grid;place-items:start center;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.app{position:relative;width:100%;max-width:460px;height:100vh;height:100dvh;background:linear-gradient(180deg,#150a2c,#07030f 60%);overflow:hidden}
+@media(min-width:700px){body{padding:26px 0}.app{height:min(860px,calc(100vh - 52px));border-radius:30px;border:1px solid var(--neon);box-shadow:0 0 70px #8a4dff66,inset 0 0 60px #8a4dff1f}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;overflow:auto}
+.scr.on{display:flex}
+.ctr{align-items:center;justify-content:center;text-align:center;padding:30px}
+.ld img{width:132px;filter:drop-shadow(0 0 28px #8a4dff);animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.09);filter:drop-shadow(0 0 48px #c58bff)}}
+.ld h1{font:800 22px Cinzel,serif;letter-spacing:.14em;margin:26px 0 18px}
+.bar{width:190px;height:3px;background:#2b1b4a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6a2cff,#ff4fd8);box-shadow:0 0 12px #c58bff;animation:fl 2.4s ease-out forwards}
+@keyframes fl{to{width:100%}}
+.lg h2{font:800 26px Cinzel,serif;margin:20px 0 6px}
+.lg p{color:var(--dim);font-size:15px;max-width:300px;margin-bottom:26px}
+.gb{display:flex;align-items:center;gap:12px;background:#fff;color:#1d1230;font-weight:600;padding:13px 24px;border-radius:30px;box-shadow:0 0 26px #8a4dff88}
+.gb svg{width:22px;height:22px}
+.er{color:#ff7b93;font-size:14px;min-height:22px;margin-top:16px;max-width:300px}
+.mini{color:var(--dim);font-size:12px;margin-top:28px;max-width:290px}
+.pd{display:flex;gap:14px;margin:22px 0 8px}
+.pd span{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--neon)}
+.pd span.on{background:var(--neon);box-shadow:0 0 14px var(--neon)}
+.pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin-top:18px}
+.pk button{height:64px;border-radius:50%;font-size:24px;font-weight:600;border:1px solid #3b2470;background:#150b28}
+.pk button:active{background:#6a2cff;box-shadow:0 0 18px #8a4dff}
+.pt{font:800 22px Cinzel,serif}
+.ps{color:var(--dim);font-size:15px;max-width:290px}
+.pm{color:#ff7b93;min-height:22px;font-size:14px}
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 54px;background:linear-gradient(135deg,#2a0f5e,#6a2cff 70%,#a63dff);flex:none}
+.top img{width:34px}
+.top b{font:800 17px Cinzel,serif;flex:1;letter-spacing:.04em}
+.top button{border:1px solid #ffffff66;padding:5px 14px;border-radius:20px;font-size:14px}
+.pgs{flex:1;overflow:auto;margin-top:-40px;padding:0 16px 18px}
+.pg{display:none}.pg.on{display:block}
+.card{background:linear-gradient(135deg,#3a1496,#6a2cff 55%,#b04dff);border-radius:18px;padding:18px 20px;box-shadow:0 0 34px #8a4dff77;border:1px solid #ffffff44}
+.card small{opacity:.85}
+.sal{display:flex;align-items:center;justify-content:space-between;font:700 30px Barlow;margin:2px 0}
+.sal button{font-size:13px;border:1px solid #ffffff77;padding:3px 12px;border-radius:14px}
+.kc{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid #ffffff33;padding-top:8px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tl{background:#150b28;border:1px solid #3b2470;border-radius:16px;padding:14px 4px 10px;text-align:center;font-size:14px;font-weight:500}
+.tl:hover{border-color:var(--neon);box-shadow:0 0 18px #8a4dff66}
+.tl svg,.bn svg{width:28px;height:28px;color:var(--neon);display:block;margin:0 auto 6px}
+.promo{display:block;width:100%;text-align:left;border-radius:16px;padding:16px 18px;background:linear-gradient(120deg,#1b0b3d,#4a1ba8 60%,#ff4fd8aa);border:1px solid var(--neon);box-shadow:0 0 24px #8a4dff55}
+.promo b{display:block;font:800 16px Cinzel,serif}
+.promo span{font-size:14px;color:#e3d2ff}
+.bn{display:flex;flex:none;border-top:1px solid #3b2470;background:#0a0514;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bn button{flex:1;padding:9px 0 8px;font-size:12px;color:var(--dim)}
+.bn button.on{color:#fff}
+.bn svg{width:23px;height:23px;margin-bottom:2px}
+.pg h3{font:800 17px Cinzel,serif;margin:20px 0 6px}
+.m{color:var(--dim);font-size:15px;margin-bottom:12px}
+.bills{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
+.bill{aspect-ratio:16/9;display:grid;place-items:center;border-radius:8px;transform:rotate(var(--r));animation:bb 2.4s ease-in-out var(--d) infinite;filter:drop-shadow(0 0 8px #ff2d55aa)}
+@keyframes bb{50%{transform:rotate(var(--r)) translateY(-6px)}}
+.bill svg{width:100%;height:100%}
+.bill.open{animation:none;transform:none;font:800 15px Barlow;filter:none}
+.bill.win{background:#2a0f5e;border:1px solid var(--neon);color:#fff;box-shadow:0 0 16px #8a4dff}
+.bill.zonk{background:#141018;border:1px solid #3a3045;color:#6c6080}
+.btn{background:linear-gradient(135deg,#6a2cff,#b04dff);color:#fff;font-weight:600;padding:12px 24px;border-radius:12px;box-shadow:0 0 20px #8a4dff77}
+.btn:disabled{opacity:.4;box-shadow:none}
+.chips{display:flex;gap:8px;margin:8px 0 16px}
+.chips button{flex:1;border:1px solid #3b2470;border-radius:10px;padding:9px 0;background:#150b28}
+.chips button.on{border-color:var(--neon);box-shadow:0 0 14px #8a4dff88;background:#2a0f5e}
+.cw{perspective:600px;display:grid;place-items:center;margin:14px 0}
+.coin{width:112px;height:112px;border-radius:50%;border:2px solid var(--neon);background:radial-gradient(circle at 35% 30%,#555,#111);box-shadow:0 0 30px #8a4dff88}
+.coin.u{background:radial-gradient(circle at 35% 30%,#d9b3ff,#6a2cff)}
+.coin.h{background:radial-gradient(circle at 35% 30%,#2a2a2a,#000)}
+.coin.spin{animation:sp 1.3s ease-in-out}
+@keyframes sp{to{transform:rotateY(1260deg)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two button{padding:14px 0;border-radius:12px;font-weight:700}
+.u{background:#6a2cff;box-shadow:0 0 18px #8a4dff}
+.h{background:#000;border:1px solid var(--neon)}
+.rs{text-align:center;min-height:26px;margin-top:12px;font-weight:600;color:var(--neon)}
+.opt{display:flex;justify-content:space-between;width:100%;background:#150b28;border:1px solid #3b2470;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.opt:hover{border-color:var(--neon)}
+.opt span{color:var(--neon)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #2b1b4a;font-size:15px}
+.row small{display:block;color:var(--dim)}
+.row b{white-space:nowrap}
+.pls{color:#c58bff}.mns{color:#ff7b93}
+.box{background:#150b28;border:1px solid #3b2470;border-radius:16px;padding:18px;margin-top:6px}
+.tk{display:inline-block;margin-top:14px;text-decoration:none}
+#toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#2a0f5e;border:1px solid var(--neon);padding:9px 18px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.dis{font-size:12px;color:var(--dim);text-align:center;margin:18px 0 4px}
+.in{width:100%;background:#0d0719;border:1px solid #3b2470;color:#fff;padding:12px 14px;border-radius:10px;font:17px Barlow,sans-serif;margin:6px 0 10px}
+.fl{display:block;color:var(--dim);font-size:14px;margin-top:8px}
+.qr{background:#fff;padding:12px;border-radius:14px;width:fit-content;margin:14px auto}
+.qr svg{display:block;width:210px;height:210px}
+.bl2{display:flex;align-items:center;gap:8px}
+.bl2 svg{width:38px;height:22px;filter:drop-shadow(0 0 6px #c58bff)}
+.tn{min-height:22px;color:var(--neon);font-size:15px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="uang" viewBox="0 0 64 36"><rect x="1" y="1" width="62" height="34" rx="4" fill="#d3203f" stroke="#ff8aa0" stroke-width="1.5"/><circle cx="32" cy="18" r="10" fill="none" stroke="#ffb3c1" stroke-width="2"/><text x="32" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">SC</text><circle cx="8" cy="8" r="2.4" fill="#ffb3c1"/><circle cx="56" cy="28" r="2.4" fill="#ffb3c1"/></symbol>
+<symbol id="uungu" viewBox="0 0 64 36"><rect x="1" y="1" width="62" height="34" rx="4" fill="#6a2cff" stroke="#d9b3ff" stroke-width="1.5"/><circle cx="32" cy="18" r="10" fill="none" stroke="#e7d2ff" stroke-width="2"/><text x="32" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">SC</text><circle cx="8" cy="8" r="2.4" fill="#e7d2ff"/><circle cx="56" cy="28" r="2.4" fill="#e7d2ff"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <div class="scr ctr on ld" id="s-load"><img src="logo.png" alt=""><h1>Shadow Covenant Bank</h1><div class="bar"><i></i></div></div>
+
+  <div class="scr ctr lg" id="s-login">
+    <img src="logo.png" alt="" width="96">
+    <h2 class="neon">Shadow Covenant Bank</h2>
+    <p>Masuk dengan akun Google untuk membuka rekeningmu. Pertama kali masuk, kamu akan membuat PIN.</p>
+    <button class="gb" id="gl"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Masuk dengan Google</button>
+    <div class="er" id="le" role="alert"></div>
+    <div class="mini">Semua saldo SC di sini hanya virtual untuk seru-seruan komunitas. Tidak bernilai uang asli dan tidak bisa diuangkan.</div>
+  </div>
+
+  <div class="scr ctr" id="s-pin">
+    <img src="logo.png" alt="" width="64">
+    <div class="pt" id="pt" style="margin-top:14px"></div>
+    <div class="ps" id="ps"></div>
+    <div class="pd" id="pd"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="pm" id="pm" role="alert"></div>
+    <div class="pk" id="pk"></div>
+    <button class="m" id="pb" hidden style="margin-top:14px;text-decoration:underline">Batal</button>
+  </div>
+
+  <div class="scr" id="s-app">
+    <div class="top"><img src="logo.png" alt=""><b id="tt">Beranda</b><button id="kc">Kunci</button></div>
+    <div class="pgs">
+      <div class="pg on" id="p-home">
+        <div class="card"><small id="rk"></small><div class="sal"><span class="bl2"><svg viewBox="0 0 64 36"><use href="#uungu"/></svg><span id="sal"></span></span><button id="eye">Lihat</button></div><div class="kc"><span>Mata uang</span><b>SC (Shadow Covenant)</b></div></div>
+        <div class="grid" id="mn"></div>
+        <button class="promo" data-go="acara"><b>Shadow Covenant Akhir Tahun</b><span>Malam pergantian 2027. Tiket premium 100 SC.</span></button>
+        <p class="dis">Saldo SC hanya virtual, tidak bernilai uang asli.</p>
+      </div>
+      <div class="pg" id="p-topup">
+        <h3 class="neon">Hujan Uang Merah</h3>
+        <p class="m" id="tm"></p>
+        <div class="bills" id="bl"></div>
+        <button class="btn" id="tr" disabled>Ronde baru</button>
+      </div>
+      <div class="pg" id="p-taruhan">
+        <h3 class="neon">Taruhan Bayangan</h3>
+        <p class="m">Pilih nominal, lalu tebak sisi koin. Peluang menang 46%, hadiahnya sebesar taruhan.</p>
+        <div class="chips" id="ch"></div>
+        <div class="cw"><div class="coin" id="coin"></div></div>
+        <div class="two"><button class="u" id="ung">UNGU</button><button class="h" id="htm">HITAM</button></div>
+        <div class="rs" id="rs2"></div>
+      </div>
+      <div class="pg" id="p-transfer">
+        <h3 class="neon">Transfer SC</h3>
+        <label class="fl" for="trk">Nomor rekening tujuan</label>
+        <input class="in" id="trk" inputmode="numeric" maxlength="12" placeholder="Contoh 8812345678">
+        <button class="btn" id="tcek" type="button">Cek rekening</button>
+        <div class="tn" id="tn" style="margin-top:10px"></div>
+        <label class="fl" for="tnom">Nominal (1 sampai 1.000 SC)</label>
+        <input class="in" id="tnom" type="number" inputmode="numeric" min="1" max="1000" placeholder="0">
+        <button class="btn" id="tkirim" type="button">Kirim</button>
+      </div>
+      <div class="pg" id="p-qris">
+        <h3 class="neon">Terima SC (QRIS)</h3>
+        <p class="m">Tunjukkan QRIS ini. Setelah dipindai, pengirim langsung menulis nominal lalu transfer.</p>
+        <label class="fl" for="qn">Nominal (opsional)</label>
+        <input class="in" id="qn" type="number" inputmode="numeric" min="1" max="1000" placeholder="Kosongkan agar pengirim yang mengisi">
+        <div class="qr" id="qr"></div>
+        <div class="m" id="ql" style="word-break:break-all;font-size:12px;text-align:center"></div>
+        <p style="text-align:center"><button class="btn" id="qc" type="button">Salin link</button></p>
+      </div>
+      <div class="pg" id="p-acara">
+        <h3 class="neon">Acara Premium</h3>
+        <div class="box" id="ac"></div>
+      </div>
+      <div class="pg" id="p-mutasi"><h3 class="neon">Mutasi</h3><div id="ml"></div></div>
+      <div class="pg" id="p-akun">
+        <h3 class="neon">Akun</h3>
+        <div class="box"><b id="an"></b><br><small id="ae" style="color:var(--dim)"></small><br><small id="ar" style="color:var(--dim)"></small></div>
+        <p style="margin-top:16px"><button class="btn" id="out">Keluar</button></p>
+      </div>
+    </div>
+    <div class="bn" id="bn"></div>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="qrcode.js"></script>
+<script src="sc-data.js"></script>
+<script src="fx.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var user = null, ref = null, D = null, unsub = null, lihat = false, cur = "home";
+var rp = function (n) { return Number(n).toLocaleString("id-ID"); };
+var IC = {
+  topup: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
+  taruhan: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/>',
+  transfer: '<path d="M7 8h12l-3-3M17 16H5l3 3"/>',
+  qris: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
+  acara: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  mutasi: '<path d="M5 6h14M5 12h14M5 18h9"/>',
+  akun: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  home: '<path d="M4 11l8-7 8 7v9H4z"/>'
+};
+function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + "</svg>"; }
+var TTL = { home: "Beranda", topup: "Top Up", taruhan: "Taruhan", transfer: "Transfer", qris: "Terima SC", acara: "Acara Premium", mutasi: "Mutasi", akun: "Akun" };
+
+$("mn").innerHTML = ["topup", "taruhan", "transfer", "qris", "acara", "mutasi"].map(function (k) {
+  return '<button class="tl" data-go="' + k + '">' + ic(k) + TTL[k] + "</button>";
+}).join("");
+$("bn").innerHTML = [["home", "Beranda"], ["mutasi", "Mutasi"], ["acara", "Acara"], ["akun", "Akun"]].map(function (k) {
+  return '<button data-go="' + k[0] + '">' + ic(k[0]) + k[1] + "</button>";
+}).join("");
+
+function scr(id) { document.querySelectorAll(".scr").forEach(function (s) { s.classList.toggle("on", s.id === id); }); }
+var tmo;
+function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tmo); tmo = setTimeout(function () { e.classList.remove("on"); }, 2200); }
+function hash(p) {
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(user.uid + ":" + p)).then(function (b) {
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  });
+}
+
+/* ---------- alur masuk ---------- */
+var siap = new Promise(function (r) { setTimeout(r, 2400); });
+auth.onAuthStateChanged(function (u) { siap.then(function () { aktif(u); }); });
+function aktif(u) {
+  user = u;
+  if (unsub) { unsub(); unsub = null; }
+  if (!u) { scr("s-login"); return; }
+  ref = db.collection("bank").doc(u.uid);
+  ref.get().then(function (s) {
+    if (!s.exists) buatPin(); else { D = s.data(); masukPin(); }
+  }).catch(function () {
+    scr("s-login");
+    $("le").textContent = "Data bank belum bisa dimuat. Pastikan aturan Firestore untuk koleksi bank sudah dipasang.";
+  });
+}
+$("gl").onclick = function () {
+  $("le").textContent = "";
+  var p = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(p).catch(function (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") auth.signInWithRedirect(p);
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") $("le").textContent = "Login Google gagal (" + e.code + ").";
+  });
+};
+
+/* ---------- PIN ---------- */
+var pin = "", onPin = null, salah = 0, kunci = 0;
+$("pk").innerHTML = "123456789".split("").concat(["", "0", "x"]).map(function (k) {
+  return k === "" ? "<span></span>" : '<button data-k="' + k + '" aria-label="' + (k === "x" ? "Hapus" : k) + '">' + (k === "x" ? "&#9003;" : k) + "</button>";
+}).join("");
+function dots() { Array.prototype.forEach.call($("pd").children, function (d, i) { d.className = i < pin.length ? "on" : ""; }); }
+function tekan(k) {
+  if (!onPin) return;
+  if (k === "x") pin = pin.slice(0, -1); else if (pin.length < 6) pin += k;
+  dots();
+  if (pin.length === 6) { var p = pin; setTimeout(function () { pin = ""; dots(); onPin(p); }, 160); }
+}
+$("pk").onclick = function (e) { var b = e.target.closest("button"); if (b) tekan(b.getAttribute("data-k")); };
+addEventListener("keydown", function (e) {
+  if (!$("s-pin").classList.contains("on")) return;
+  if (/^[0-9]$/.test(e.key)) tekan(e.key); else if (e.key === "Backspace") tekan("x");
+});
+function pinMode(t, s, cb) { $("pb").hidden = true; $("pt").textContent = t; $("ps").textContent = s; $("pm").textContent = ""; pin = ""; dots(); onPin = cb; scr("s-pin"); }
+function buatPin() {
+  pinMode("Buat PIN", "Buat 6 angka untuk mengamankan rekeningmu.", function (a) {
+    pinMode("Ulangi PIN", "Masukkan PIN yang sama sekali lagi.", function (b) {
+      if (a !== b) { buatPin(); $("pm").textContent = "PIN tidak sama. Ulangi dari awal."; return; }
+      hash(a).then(function (h) {
+        var d = { nama: user.displayName || "Member", email: user.email || "", foto: user.photoURL || "",
+          rek: "88" + String(Math.floor(Math.random() * 1e8)).padStart(8, "0"), pin: h, saldo: 0, koin: 0, acara: false, riwayat: [], dibuat: Date.now() };
+        ref.set(d).then(function () { D = d; buka(); }).catch(function () { $("pm").textContent = "Gagal membuat rekening. Cek aturan Firestore."; });
+      });
+    });
+  });
+}
+function masukPin() {
+  pinMode("Masukkan PIN", "Halo, " + String(D.nama).split(" ")[0] + ". Masukkan PIN 6 angka.", function (p) {
+    if (Date.now() < kunci) { $("pm").textContent = "Terkunci sementara. Tunggu sebentar."; return; }
+    hash(p).then(function (h) {
+      if (h === D.pin) { salah = 0; buka(); return; }
+      salah++; $("pm").textContent = "PIN salah (" + salah + "/5)";
+      if (salah >= 5) { kunci = Date.now() + 30000; salah = 0; $("pm").textContent = "Terlalu banyak salah. Tunggu 30 detik."; }
+    });
+  });
+}
+var pend = null, refunded = false, claiming = false;
+(function () {
+  var q = new URLSearchParams(location.search), t = (q.get("to") || "").replace(/\D/g, "");
+  if (t) pend = { to: t, n: Math.floor(Number(q.get("n"))) || 0 };
+})();
+function klaim(snap) {
+  if (claiming || snap.empty || !D) return;
+  claiming = true;
+  var t = snap.docs[0], x = t.data(), b = db.batch();
+  b.update(ref, { saldo: D.saldo + x.jml, riwayat: [{ t: Date.now(), k: "Transfer masuk dari " + x.nama, j: x.jml, c: 0 }].concat(D.riwayat || []).slice(0, 30) });
+  b.update(t.ref, { diklaim: true });
+  b.commit().then(function () { toast("Transfer masuk +" + rp(x.jml) + " SC"); claiming = false; }, function () { claiming = false; });
+}
+function buka() {
+  if (unsub) unsub();
+  var u1 = ref.onSnapshot(function (s) { if (s.exists) { D = s.data(); render(); } });
+  var u2 = db.collection("transfers").where("ke", "==", user.uid).where("diklaim", "==", false).onSnapshot(klaim, function () {});
+  unsub = function () { u1(); u2(); };
+  db.collection("rekening").doc(D.rek).set({ uid: user.uid, nama: D.nama }).catch(function () {});
+  render(); scr("s-app"); pg("home");
+  if (D.acara && !D.hadir && Date.now() >= FX.NY && !refunded) {
+    refunded = true;
+    trx(HARGA, 0, "Refund tiket kedaluwarsa", { acara: false }).then(function (ok) { if (ok) toast("Tiket kedaluwarsa. " + HARGA + " SC dikembalikan."); });
+  }
+  if (pend) { pg("transfer"); $("trk").value = pend.to; if (pend.n) $("tnom").value = pend.n; cariRek(); pend = null; }
+}
+$("kc").onclick = function () { if (unsub) { unsub(); unsub = null; } masukPin(); };
+$("out").onclick = function () { auth.signOut(); };
+
+/* ---------- navigasi ---------- */
+function pg(id) {
+  cur = id;
+  document.querySelectorAll(".pg").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + id); });
+  $("tt").textContent = TTL[id];
+  Array.prototype.forEach.call($("bn").children, function (b) { b.classList.toggle("on", b.getAttribute("data-go") === id); });
+  if (id === "topup" && (picks === 0 || picks >= 3) && !cool) ronde();
+  if (id === "qris") buatQr();
+  render();
+}
+document.addEventListener("click", function (e) { var g = e.target.closest("[data-go]"); if (g) pg(g.getAttribute("data-go")); });
+$("eye").onclick = function () { lihat = !lihat; render(); };
+
+function render() {
+  if (!D) return;
+  $("rk").textContent = "No. rekening  " + D.rek + "  |  " + D.nama;
+  $("sal").textContent = lihat ? "SC " + rp(D.saldo) : "SC ••••••";
+  $("eye").textContent = lihat ? "Sembunyikan" : "Lihat";
+  $("an").textContent = D.nama; $("ae").textContent = D.email; $("ar").textContent = "Rekening " + D.rek;
+  $("ml").innerHTML = (D.riwayat && D.riwayat.length) ? D.riwayat.map(function (r) {
+    var s = r.j ? '<span class="' + (r.j > 0 ? "pls" : "mns") + '">' + (r.j > 0 ? "+" : "") + rp(r.j) + " SC</span>" : "";
+    var c = r.c ? '<span class="' + (r.c > 0 ? "pls" : "mns") + '">' + (r.c > 0 ? "+" : "") + r.c + " koin</span>" : "";
+    return '<div class="row"><div>' + esc(r.k) + "<small>" + waktu(r.t) + "</small></div><b>" + s + (s && c ? "<br>" : "") + c + "</b></div>";
+  }).join("") : '<p class="m">Belum ada transaksi.</p>';
+  acaraBox();
+}
+
+/* ---------- transaksi ---------- */
+function trx(dS, dK, ket, extra) {
+  var d = Object.assign({
+    saldo: D.saldo + dS, koin: (D.koin || 0) + dK,
+    riwayat: [{ t: Date.now(), k: ket, j: dS, c: dK }].concat(D.riwayat || []).slice(0, 30)
+  }, extra || {});
+  return ref.update(d).then(function () { return true; }, function () { toast("Gagal menyimpan. Coba lagi."); return false; });
+}
+
+/* ---------- top up: uang merah acak ---------- */
+var picks = 0, cool = false, hasil = 0;
+function ronde() {
+  picks = 0; hasil = 0;
+  var h = "";
+  for (var i = 0; i < 20; i++) h += '<button class="bill" style="--r:' + (Math.random() * 30 - 15).toFixed(0) + "deg;--d:" + (Math.random() * 2).toFixed(1) + 's" aria-label="Uang merah"><svg viewBox="0 0 64 36"><use href="#uang"/></svg></button>';
+  $("bl").innerHTML = h;
+  $("tm").textContent = "Pilih 3 uang merah. Isinya acak, bisa juga zonk.";
+  $("tr").disabled = true;
+}
+$("bl").onclick = function (e) {
+  var b = e.target.closest(".bill");
+  if (!b || b.disabled || picks >= 3) return;
+  picks++; b.disabled = true;
+  var r = Math.random(), v = 0;
+  if (r > 0.4) v = r < 0.75 ? 10 + Math.floor(Math.random() * 41) : r < 0.95 ? 51 + Math.floor(Math.random() * 100) : 151 + Math.floor(Math.random() * 50);
+  b.className = "bill open " + (v ? "win" : "zonk");
+  b.textContent = v ? "+" + v : "ZONK";
+  if (v) { hasil += v; trx(v, 0, "Top up uang merah"); }
+  if (picks >= 3) {
+    $("tm").textContent = hasil ? "Ronde selesai. Total masuk: " + rp(hasil) + " SC." : "Ronde selesai. Kali ini zonk semua.";
+    cool = true;
+    setTimeout(function () { cool = false; $("tr").disabled = false; }, 8000);
+  } else $("tm").textContent = "Sisa pilihan: " + (3 - picks) + ". Total sementara: " + rp(hasil) + " SC.";
+};
+$("tr").onclick = ronde;
+
+/* ---------- taruhan ---------- */
+var bet = 50, busy = false;
+$("ch").innerHTML = [10, 50, 100, 500].map(function (n) { return '<button data-b="' + n + '"' + (n === 50 ? ' class="on"' : "") + ">" + n + "</button>"; }).join("");
+$("ch").onclick = function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  bet = Number(b.getAttribute("data-b"));
+  Array.prototype.forEach.call($("ch").children, function (c) { c.classList.toggle("on", c === b); });
+};
+function main(g) {
+  if (busy) return;
+  if (D.saldo < bet) { toast("Saldo tidak cukup. Coba top up dulu."); return; }
+  busy = true; $("rs2").textContent = "";
+  $("coin").className = "coin spin";
+  var win = Math.random() < 0.46, res = win ? g : (g === "u" ? "h" : "u");
+  setTimeout(function () {
+    $("coin").className = "coin " + res;
+    $("rs2").textContent = win ? "Menang! +" + bet + " SC" : "Kalah. -" + bet + " SC";
+    trx(win ? bet : -bet, 0, "Taruhan " + (win ? "menang" : "kalah"));
+    busy = false;
+  }, 1300);
+}
+$("ung").onclick = function () { main("u"); };
+$("htm").onclick = function () { main("h"); };
+
+/* ---------- tiket acara ---------- */
+var HARGA = 100;
+function acaraBox() {
+  var usai = Date.now() >= FX.NY, h;
+  if (usai) h = '<b>Acara sudah berakhir</b><p class="m" style="margin:6px 0 0">Pergantian tahun sudah lewat. Tiket yang tidak sempat dipakai dikembalikan otomatis ke saldo, dan SC kamu tetap bisa dipakai untuk taruhan atau transfer.</p>';
+  else if (D.acara) h = '<b>Tiket aktif</b><p class="m" style="margin:6px 0 0">Masuk sebelum pukul 00.00 WIB. Yang masuk setelah tengah malam tidak bisa ikut acara.</p><a class="btnn tk" href="acara.html">Masuk acara</a>';
+  else h = '<b>Shadow Covenant Akhir Tahun</b><p class="m" style="margin:6px 0 0">Malam pergantian 2027: kembang api, petasan, hitung mundur 30 detik, dan siaran langsung.</p><p>Harga tiket: <b class="neon">' + HARGA + ' SC</b></p><p class="m" style="margin:0">Tiket hanya berlaku sampai pukul 00.00 WIB.</p><button class="btn" id="bt" style="margin-top:12px">Beli tiket</button>';
+  $("ac").innerHTML = h;
+}
+$("ac").onclick = function (e) {
+  if (e.target.id !== "bt") return;
+  if (Date.now() >= FX.NY) { toast("Acara sudah berakhir"); return; }
+  if (D.saldo < HARGA) { toast("Saldo kurang. Kamu perlu " + HARGA + " SC."); return; }
+  trx(-HARGA, 0, "Tiket Akhir Tahun 2027", { acara: true }).then(function (ok) { if (ok) toast("Tiket aktif. Selamat datang!"); });
+};
+
+/* ---------- transfer ---------- */
+var tujuan = null;
+function konfirmPin(msg, ok) {
+  pinMode("Konfirmasi PIN", msg, function (p) {
+    hash(p).then(function (h) { if (h === D.pin) { scr("s-app"); ok(); } else $("pm").textContent = "PIN salah."; });
+  });
+  $("pb").hidden = false;
+}
+$("pb").onclick = function () { scr("s-app"); };
+function cariRek() {
+  var r = $("trk").value.trim(); tujuan = null; $("tn").textContent = "";
+  if (!/^\d{6,12}$/.test(r)) { $("tn").textContent = "Nomor rekening tidak valid."; return Promise.resolve(); }
+  if (r === D.rek) { $("tn").textContent = "Tidak bisa transfer ke rekening sendiri."; return Promise.resolve(); }
+  return db.collection("rekening").doc(r).get().then(function (s) {
+    if (!s.exists) { $("tn").textContent = "Rekening tidak ditemukan."; return; }
+    tujuan = { rek: r, uid: s.data().uid, nama: s.data().nama };
+    $("tn").textContent = "Tujuan: " + tujuan.nama;
+  }).catch(function () { $("tn").textContent = "Gagal mencari rekening."; });
+}
+$("tcek").onclick = cariRek;
+$("tkirim").onclick = function () {
+  var n = Math.floor(Number($("tnom").value));
+  if (!tujuan) { toast("Cek rekening tujuan dulu"); return; }
+  if (!(n > 0 && n <= 1000)) { toast("Nominal 1 sampai 1.000 SC"); return; }
+  if (n > D.saldo) { toast("Saldo tidak cukup"); return; }
+  konfirmPin("Transfer " + rp(n) + " SC ke " + tujuan.nama, function () { kirim(n); });
+};
+function kirim(n) {
+  var b = db.batch();
+  b.update(ref, { saldo: D.saldo - n, riwayat: [{ t: Date.now(), k: "Transfer ke " + tujuan.nama, j: -n, c: 0 }].concat(D.riwayat || []).slice(0, 30) });
+  b.set(db.collection("transfers").doc(), { dari: user.uid, ke: tujuan.uid, nama: D.nama, jml: n, diklaim: false, t: Date.now() });
+  b.commit().then(function () { toast("Transfer " + rp(n) + " SC berhasil"); $("tnom").value = ""; $("tn").textContent = ""; tujuan = null; $("trk").value = ""; pg("home"); },
+    function () { toast("Transfer gagal. Coba lagi."); });
+}
+
+/* ---------- QRIS terima SC ---------- */
+function buatQr() {
+  var u = location.origin + location.pathname + "?to=" + D.rek, n = Math.floor(Number($("qn").value));
+  if (n > 0) u += "&n=" + Math.min(n, 1000);
+  $("ql").textContent = u;
+  try { var q = qrcode(0, "M"); q.addData(u); q.make(); $("qr").innerHTML = q.createSvgTag(5, 2); }
+  catch (e) { $("qr").innerHTML = '<small style="color:#333">QR belum bisa dibuat. Pakai link di bawah.</small>'; }
+}
+$("qn").oninput = buatQr;
+$("qc").onclick = function () {
+  var t = $("ql").textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Link disalin"); }, function () { toast("Salin manual dari teks di atas"); });
+};
+</script>
+</body>
+</html>

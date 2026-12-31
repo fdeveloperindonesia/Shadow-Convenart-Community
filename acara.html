@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Covenant Akhir Tahun 2027</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="neon.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:var(--bone);font:17px/1.6 Barlow,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--edge);font-size:15px}
+.bar img{height:30px}.bar a,.bar button{color:var(--dim);text-decoration:none;margin-left:auto;background:none;border:0;font:inherit;cursor:pointer}
+.bar button{margin-left:0}
+.gate{min-height:75vh;display:grid;place-content:center;text-align:center;gap:16px;padding:20px}
+.gate h2{font:800 clamp(28px,6vw,44px) Cinzel,serif}
+.gate p{color:var(--dim);max-width:440px;margin:0 auto}
+.ev{padding:50px 0 24px;text-align:center}
+.live{margin:30px auto 10px;max-width:880px;border:1px solid var(--neon);box-shadow:0 0 50px #8a4dff66;background:#000}
+.live iframe{display:block;width:100%;aspect-ratio:16/10;border:0}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0 60px}
+.pk div{border:1px solid #3b2470;background:#0d0719cc;padding:20px}
+.pk h3{font:800 17px Cinzel,serif;color:#fff;margin-bottom:6px}
+.pk p{color:var(--dim);font-size:15px}
+#ov{position:fixed;inset:0;z-index:90;background:#000;display:grid;place-content:center;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:background 1.2s,opacity .8s}
+#ov.on{opacity:1;pointer-events:auto}
+#ov.clear{background:transparent;pointer-events:none}
+#ov>div{grid-area:1/1;opacity:0;transition:opacity 1.4s ease,transform 1.4s ease;transform:scale(.94)}
+#ov>div.v{opacity:1;transform:none}
+#t1{font:500 clamp(26px,7vw,70px) Cinzel,serif;letter-spacing:.22em;color:#fff}
+#t1 b{font-weight:800}
+#t2{font:800 clamp(90px,28vw,320px)/1 Cinzel,serif}
+#cdn{font:800 clamp(120px,38vw,420px)/1 Cinzel,serif}
+#cdn.pop{animation:pop 1s ease-out}
+@keyframes pop{0%{transform:scale(1.5);opacity:0}25%{opacity:1}100%{transform:scale(1)}}
+#fin h2{font:800 clamp(34px,10vw,110px)/1.05 Cinzel,serif}
+#fin p{color:var(--neon);margin-top:14px;font-size:clamp(16px,3vw,24px)}
+#cdl{font-size:15px;color:var(--dim);letter-spacing:.2em;margin-bottom:10px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="bars"><i></i><i></i></div>
+<div class="bar"><img src="logo.png" alt=""><b>Acara Premium</b><a href="index.html">Kembali</a><button id="mt" hidden>Suara: nyala</button></div>
+
+<div class="gate" id="gate"><h2 class="neon">Memeriksa tiket...</h2></div>
+
+<main class="w" id="main" hidden>
+  <div class="ev">
+    <div class="eb">Shadow Covenant Akhir Tahun</div>
+    <h1 class="big neon">2026 &rarr; 2027</h1>
+    <div class="neon" id="sapa" style="margin-top:4px"></div>
+    <div class="cd neon" id="cd">00:00:00</div>
+    <p>Hitung mundur 30 detik terakhir akan tampil otomatis di layar penuh. Ketuk layar untuk meluncurkan kembang api.</p>
+  </div>
+  <div class="live rv"><iframe src="live.html" title="Siaran langsung Shadow Covenant" allowfullscreen></iframe></div>
+  <div class="pk rv">
+    <div><h3>Kembang api</h3><p>Ketuk di mana saja untuk meledakkan kembang api ungu.</p></div>
+    <div><h3>Siaran langsung</h3><p>Berita dan informasi dari admin tampil real time di layar di atas.</p></div>
+    <div><h3>Ruang member premium</h3><p>Hanya pemegang tiket yang bisa masuk ke ruangan ini.</p></div>
+  </div>
+</main>
+
+<div id="ov">
+  <div id="t1">Happy <b>New Year</b> !</div>
+  <div id="t2" class="neon">2027</div>
+  <div id="c3"><div id="cdl">TAHUN BARU DALAM</div><div id="cdn" class="neon"></div></div>
+  <div id="fin"><h2 class="neon">HAPPY NEW YEAR 2027</h2><p>Dari bayangan, kita bangkit. Terima kasih sudah bersama Shadow Covenant.</p></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="sc-data.js"></script>
+<script src="fx.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var qs = new URLSearchParams(location.search), UJI = qs.has("uji");
+var END = FX.NY;
+if (UJI) { var sec = Number(qs.get("uji")); END = Date.now() + (sec >= 10 ? sec : 85) * 1000; }
+var T = [], nama = "Member", mute = false;
+function at(ms, f) { T.push(setTimeout(f, Math.max(0, ms))); }
+function clearAll() { T.forEach(clearTimeout); T = []; }
+
+/* ---------- suara (sintesis, tanpa file) ---------- */
+var AC = null, lastSnd = 0;
+function noise(dur, vol, hp) {
+  if (!AC || mute) return;
+  var n = Math.floor(AC.sampleRate * dur), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = b; f.type = "highpass"; f.frequency.value = hp; g.gain.value = vol;
+  s.connect(f); f.connect(g); g.connect(AC.destination); s.start();
+}
+function thump() {
+  if (!AC || mute) return;
+  var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(35, t + 0.35);
+  g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(t + 0.45);
+  noise(0.5, 0.2, 400);
+}
+function beep(f, d) {
+  if (!AC || mute) return;
+  var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(t + d + 0.02);
+}
+FX.snd = function (small) {
+  var n = Date.now();
+  if (small) { noise(0.05, 0.35, 2500); return; }
+  if (n - lastSnd < 140) return;
+  lastSnd = n; thump();
+};
+$("mt").onclick = function () { mute = !mute; this.textContent = "Suara: " + (mute ? "mati" : "nyala"); };
+
+/* ---------- panggung ---------- */
+function layer(id, on) { $(id).classList.toggle("v", on); }
+function petasan(sec) {
+  var n = 0, iv = setInterval(function () {
+    for (var k = 0; k < 3; k++) FX.crack(innerWidth * (0.1 + Math.random() * 0.8), innerHeight * (0.65 + Math.random() * 0.3));
+    if (++n > sec * 8) clearInterval(iv);
+  }, 125);
+}
+function intro() {
+  $("ov").className = "on";
+  at(1200, function () { layer("t1", true); });
+  at(5800, function () { layer("t1", false); });
+  at(6800, function () { layer("t2", true); });
+  at(10800, function () { layer("t2", false); });
+  at(11800, function () { $("ov").className = "on clear"; FX.show(true); FX.mega(8); });
+  at(20500, function () { petasan(6); });
+  at(28000, lounge);
+}
+function lounge() { $("ov").className = "on clear"; $("main").hidden = false; FX.show(true); }
+function finale() {
+  clearAll();
+  $("main").hidden = true; $("ov").className = "on";
+  layer("t1", false); layer("t2", false); layer("fin", false); layer("c3", true);
+  var last = -1;
+  (function loop() {
+    var r = END - Date.now();
+    if (r > 0) {
+      var s = Math.ceil(r / 1000);
+      if (s !== last) {
+        last = s; var c = $("cdn"); c.textContent = s;
+        c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+        beep(s <= 5 ? 1320 : 880, 0.12);
+      }
+      T.push(setTimeout(loop, 60));
+    } else ledakan();
+  })();
+}
+function ledakan() {
+  layer("c3", false); $("ov").className = "on clear"; layer("fin", true);
+  FX.show(true); FX.mega(30); petasan(10); thump();
+  at(14000, function () { layer("fin", false); lounge(); $("cd").textContent = "SELAMAT TAHUN BARU"; });
+}
+function mulai() {
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.resume) AC.resume(); } catch (e) {}
+  $("gate").hidden = true; $("mt").hidden = false;
+  $("sapa").textContent = "Selamat datang, " + nama;
+  FX.count($("cd"), END);
+  var rem = END - Date.now();
+  if (rem <= 30500) { finale(); return; }
+  at(rem - 30000, finale);
+  intro();
+}
+
+/* ---------- pemeriksaan tiket ---------- */
+function gate(h, p, link, href) {
+  $("gate").innerHTML = '<h2 class="neon">' + h + "</h2><p>" + p + "</p>" + (link ? '<div><a class="btnn" href="' + href + '">' + link + "</a></div>" : "");
+}
+function siap(n) {
+  nama = String(n || "Member").split(" ")[0];
+  $("gate").innerHTML = '<h2 class="neon">Selamat datang, ' + nama.replace(/</g, "") + '</h2><p>Layar akan menjadi gelap dan acara dimulai. Nyalakan suara perangkatmu.</p><div><button class="btnn" id="st">Mulai acara</button></div>';
+  $("st").onclick = mulai;
+}
+if (UJI) siap("Penonton");
+else auth.onAuthStateChanged(function (u) {
+  if (!u) { gate("Khusus member premium", "Masuk lewat Shadow Covenant Bank, lalu beli tiket seharga 100 SC.", "Buka Bank", "bank.html"); return; }
+  db.collection("bank").doc(u.uid).get().then(function (s) {
+    var d = s.exists ? s.data() : null;
+    if (Date.now() >= END) {
+      gate("Acara sudah berakhir", "Pergantian tahun sudah lewat, jadi tiket tidak berlaku lagi. SC kamu tetap aman dan bisa dipakai untuk taruhan atau transfer di bank.", "Buka Bank", "bank.html");
+    } else if (d && d.acara) {
+      db.collection("bank").doc(u.uid).update({ hadir: true }).catch(function () {});
+      siap(d.nama);
+    } else gate("Kamu belum punya tiket", "Beli tiket Akhir Tahun seharga 100 SC di Shadow Covenant Bank sebelum pukul 00.00 WIB.", "Beli tiket di Bank", "bank.html");
+  }).catch(function () { gate("Tiket belum bisa diperiksa", "Coba muat ulang halaman ini."); });
+});
+</script>
+</body>
+</html>
